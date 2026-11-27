@@ -811,11 +811,13 @@ ao menu do livro e o breadcrumb passa a indicar o livro e a seção atual.
   entrega o painel tem **uma única aba**, **Dados Gerais**, e a estrutura já
   aceita novas abas em requisitos posteriores. A aba contém: **Título do livro**
   (texto, único obrigatório); **Gênero Principal** (lista fechada: Ficção
-  Científica, Terror, Fantasia); **Subgêneros** (seleção múltipla, filtrada pelo
-  Gênero Principal); **Faixa de Público** (lista fechada: Infantil, Young Adult,
-  Adulto, Geral); **Idioma** (lista fechada: Português, Inglês, Espanhol); e
-  **Período da História** (**De** e **Até**, texto curto e opcional, lado a
-  lado, aceitando somente dígitos).
+  Científica, Terror, Fantasia, Aventura, Suspense e Thriller); **Subgêneros**
+  (seleção múltipla, filtrada pelo Gênero Principal); **Tipo de Narrativa**
+  (lista fechada e opcional: Romance, Novela, Conto, Fábula e Mito); **Faixa de
+  Público** (lista fechada: Infantil, Young Adult, Adulto, Geral); **Idioma**
+  (lista fechada: Português, Inglês, Espanhol); e **Período da História**
+  (**De** e **Até**, texto curto e opcional, lado a lado, aceitando somente
+  dígitos).
   A página tem os botões **Descartar** (volta aos últimos dados salvos) e
   **Salvar**. O botão **Descartar** foi **revogado pelo RF012**.
 - **RF011-TL005** - Meus Livros com livros: a tela inicial passa a listar os
@@ -869,15 +871,22 @@ ao menu do livro e o breadcrumb passa a indicar o livro e a seção atual.
 - **RF011-RN002** - Título obrigatório e único: o **Título do livro** é o único
   campo obrigatório, é gravado sem espaços nas extremidades e não pode repetir
   outro título, sem diferenciar maiúsculas de minúsculas.
-- **RF011-RN003** - Gênero Principal é lista fechada de três valores: **Ficção
-  Científica**, **Terror** e **Fantasia**. O campo é opcional na criação.
+- **RF011-RN003** - Gênero Principal é lista fechada de seis valores: **Ficção
+  Científica**, **Terror**, **Fantasia**, **Aventura**, **Suspense** e
+  **Thriller**. O campo é opcional na criação.
 - **RF011-RN004** - Subgêneros são lista fechada por gênero e seleção múltipla:
-  - **Ficção Científica:** Hard SciFi, Distopia, Cyberpunk, Space Opera, Militar
-    e Fantasia Científica;
+  - **Ficção Científica:** Hard SciFi, Distopia, Cyberpunk, Space Opera, Militar,
+    Fantasia Científica, Político, Épico, Psicológico, Cósmico, Adulto e
+    Comédia;
   - **Fantasia:** Alta Fantasia, Fantasia Sombria, Distopia, Fantasia Urbana,
     Romantasia, Gótico, Baixa Fantasia, Grindark, Mitológica, Histórica,
-    Científica e Espada e Feitiçaria;
-  - **Terror:** Psicológico, Sobrenatural, Gótico, Cósmico e Slasher.
+    Científica, Espada e Feitiçaria, Épico, Sobrenatural, Político, Noir, Folk,
+    Comédia e Adulto;
+  - **Terror:** Psicológico, Sobrenatural, Gótico, Cósmico, Slasher, Gore, Folk,
+    Noir, Comédia e Adulto;
+  - **Aventura:** Épico, Sobrenatural, Político, Folk, Comédia e Histórico;
+  - **Suspense:** Político, Noir, Psicológico, Sobrenatural, Cósmico e Adulto;
+  - **Thriller:** Político, Noir, Psicológico, Slasher, Gore, Cósmico e Adulto.
   Sem gênero principal escolhido, não há subgêneros disponíveis. A gravação
   recusa subgênero fora da lista do gênero escolhido. A seleção é mantida por
   gênero no formulário: trocar o gênero não apaga os subgêneros já marcados dos
@@ -929,6 +938,9 @@ ao menu do livro e o breadcrumb passa a indicar o livro e a seção atual.
   mantêm o valor **intacto e sinalizado**; a conversão para dígitos é feita por
   ação explícita (**Usar**/**Limpar**), e o **Salvar** preserva o legado com um
   aviso, sem bloquear a gravação dos demais dados.
+- **RF011-RN019** - Tipo de Narrativa é lista fechada de cinco valores:
+  **Romance**, **Novela**, **Conto**, **Fábula** e **Mito**. O campo é opcional
+  e fica na aba **Dados Gerais**, ao lado do **Gênero Principal**.
 
 #### Critérios de Aceite
 
@@ -947,10 +959,12 @@ ao menu do livro e o breadcrumb passa a indicar o livro e a seção atual.
 - **RF011-CA006** - Reabrir livro: clicar no card do livro abre o **Painel do
   Livro** com os dados gravados.
 - **RF011-CA007** - Gênero Principal: o controle oferece exatamente **Ficção
-  Científica**, **Terror** e **Fantasia**.
+  Científica**, **Terror**, **Fantasia**, **Aventura**, **Suspense** e
+  **Thriller**.
 - **RF011-CA008** - Subgêneros: a seleção múltipla é filtrada pelo gênero
   escolhido e apresenta exatamente as listas definidas no requisito, incluindo
-  os doze subgêneros de **Fantasia**.
+  os dezenove subgêneros de **Fantasia**, os dez de **Terror** e as listas
+  próprias de **Aventura**, **Suspense** e **Thriller**.
 - **RF011-CA009** - Troca de gênero: ao mudar o gênero principal, os subgêneros
   de outros gêneros não são gravados; ao voltar ao gênero original sem salvar,
   os subgêneros salvos reaparecem selecionados.
@@ -1000,6 +1014,10 @@ ao menu do livro e o breadcrumb passa a indicar o livro e a seção atual.
   relidos; e o **Painel do Livro** apresenta
   os módulos na ordem **Dados do Livro**, **Personagens**, **Capítulos**,
   **Worldbuilding**, **Gráficos** e **Exportar**.
+- **RF011-CA024** - Tipo de Narrativa: a aba **Dados Gerais** exibe o list box
+  **Tipo de Narrativa** com **Romance**, **Novela**, **Conto**, **Fábula** e
+  **Mito**, além da opção vazia **Não definido**; o valor escolhido é gravado e
+  relido com os demais dados do livro.
 
 ### RF012 - Livros - Aba Resumo
 
@@ -2662,6 +2680,117 @@ na seção **Worldbuilding** do livro e entram no **Documento do Mundo** em PDF.
   recusa a nova associação. Uma localidade usada em **Região** continua
   disponível num mapa de **Mundo** (e vice-versa), mas não num mapa de
   **Cidade**. As localidades do mapa atual continuam disponíveis nele.
+
+### RF020 - Alterações pendentes
+
+Este requisito cria uma guarda transversal para **alterações não salvas**.
+Qualquer formulário editável do aplicativo registra o seu estado pendente e o
+sistema alerta o escritor antes de uma ação que descartaria esses dados:
+navegação entre páginas, troca de livro, troca de seção, seleção de outro item
+interno, fechamento de modal, fechamento da janela ou recarga da interface.
+
+A guarda é **informativa**: não salva automaticamente e não altera os dados
+persistidos. O escritor escolhe entre continuar editando ou sair descartando as
+alterações.
+
+- **Data de criacao:** 27/11/2026
+
+#### Telas
+
+- **RF020-TL001** - Selo global: enquanto houver qualquer alteração pendente, o
+  aplicativo exibe um selo fixo **Alterações não salvas**, visível em qualquer
+  página, com ícone de aviso e a relação das origens pendentes.
+- **RF020-TL002** - Modal de confirmação: ao tentar sair com alterações
+  pendentes, abre uma modal com o título **Alterações não salvas**, a lista das
+  origens afetadas e as ações **Continuar editando** (primária) e **Sair sem
+  salvar** (de perigo). A modal não fecha por clique no fundo.
+
+#### Fluxos
+
+- **RF020-FL001** - Navegar com pendência: ao clicar em outro item do menu,
+  trocar de livro, abrir outro personagem/mundo ou sair do livro, o sistema
+  mostra a modal. **Continuar editando** mantém a página e os dados;
+  **Sair sem salvar** executa a navegação e descarta o rascunho.
+- **RF020-FL002** - Salvar: ao concluir o salvamento com sucesso, a origem
+  pendente deixa de contar, o selo desaparece quando não houver outras e a
+  navegação seguinte acontece sem aviso.
+- **RF020-FL003** - Fechar a janela ou recarregar: com pendência, o fechamento é
+  interceptado e a modal é exibida; confirmar encerra/recarrega, cancelar
+  mantém a janela aberta.
+- **RF020-FL004** - Seleção interna ou modal: trocar de capítulo, trocar de
+  personagem no elenco do livro, sair do editor de mapa, trocar de aba saindo
+  de **Mapas** ou fechar uma modal com edição pendente também passa pela guarda.
+- **RF020-FL005** - Registro novo: um personagem, mundo, livro, entrada, facção,
+  mapa ou vínculo criado apenas no formulário conta como pendente assim que
+  algum campo for preenchido, mesmo antes do primeiro **Salvar**.
+
+#### Regras de Negócio
+
+- **RF020-RN001** - Definição de pendência: uma fonte está pendente quando o
+  formulário atual difere do último estado salvo. Em registros novos, o estado
+  de comparação é o formulário vazio inicial.
+- **RF020-RN002** - Cobertura: a guarda vale para todas as páginas com dados
+  editáveis — Dados do Livro, Personagem, Mundo, Capítulo, vínculo
+  Personagem–Livro, Mapa e modais de cadastro/seleção — e para as ações de
+  navegação da casca raiz e da casca do livro.
+- **RF020-RN003** - Comparação tolerante: listas cuja ordem não tem significado
+  (subgêneros e humor) são comparadas sem ordem; a ordem dos cenários do
+  capítulo é preservada; números e textos equivalentes (por exemplo, `1` e
+  `"1"`) não geram falso positivo.
+- **RF020-RN004** - Escopo por grupo: a guarda de uma ação interna considera
+  apenas as fontes que aquela ação realmente descarta. Trocar de aba dentro de
+  Dados do Livro, Capítulo ou vínculo não alerta, porque o formulário continua
+  montado.
+- **RF020-RN005** - Sem salvamento automático: a modal não oferece salvar; o
+  único caminho para manter os dados é **Continuar editando** e usar o
+  **Salvar** da página.
+- **RF020-RN006** - Indicador: o selo permanece visível enquanto houver pelo
+  menos uma fonte pendente e some imediatamente quando todas forem salvas ou
+  descartadas.
+- **RF020-RN007** - Fechamento: a interceptação usa o pedido de fechamento da
+  janela e o evento de recarga do WebView; o encerramento confirmado não pode
+  reabrir o próprio aviso em laço.
+- **RF020-RN008** - Sem perda silenciosa: nenhuma navegação, seleção ou
+  fechamento descarta uma fonte pendente sem passar pela modal, exceto quando a
+  própria ação é um salvamento bem-sucedido.
+- **RF020-RN009** - Falha ao salvar mantém a pendência: erros de validação ou de
+  banco não limpam o selo nem liberam a navegação.
+- **RF020-RN010** - Estado não persistente não conta: busca, filtros, aba ativa,
+  tema e itens somente leitura não são considerados alterações pendentes.
+- **RF020-RN011** - Janelas de documento: as janelas ocultas de exportação da
+  ficha e do documento do mundo não exibem selo nem guarda, pois não editam
+  dados.
+
+#### Critérios de Aceite
+
+- **RF020-CA001** - Selo: ao digitar em qualquer formulário editável, o selo
+  **Alterações não salvas** aparece; ao salvar com sucesso, desaparece.
+- **RF020-CA002** - Navegação bloqueada: clicar em **Meus Livros**, **Personagens**,
+  **Worldbuilding**, **Temas**, outro livro ou **Início — Sair do livro** com
+  pendência abre a modal e mantém a página atual enquanto não houver confirmação.
+- **RF020-CA003** - Continuar editando: fechar a modal por **Continuar editando**
+  preserva todos os campos preenchidos e o selo.
+- **RF020-CA004** - Sair sem salvar: confirmar descarta o rascunho, navega e não
+  grava nada no banco.
+- **RF020-CA005** - Registro novo: preencher o nome de um novo personagem ou
+  mundo e tentar sair sem salvar também abre a modal.
+- **RF020-CA006** - Seleções internas: trocar de capítulo com o painel sujo,
+  trocar de personagem no elenco com o vínculo sujo e sair do editor de mapa com
+  desenho sujo abrem a modal.
+- **RF020-CA007** - Modais: fechar uma modal de entrada, facção, mapa ou seleção
+  com edição/marcação pendente abre a modal de confirmação; cancelar mantém a
+  modal original aberta.
+- **RF020-CA008** - Fechar a janela: com pendência, o pedido de fechamento é
+  interceptado e a modal aparece; sem pendência, a janela fecha normalmente.
+- **RF020-CA009** - Todas as páginas: Dados do Livro, Personagem, Mundo,
+  Capítulo, vínculo Personagem–Livro e Mapa exibem o selo quando sujos e o
+  removem quando limpos.
+- **RF020-CA010** - Sem regressão: os fluxos de salvar, navegar, exportar e
+  fechar dos requisitos anteriores continuam funcionando quando não há
+  pendência.
+- **RF020-CA011** - Testes automatizados: a verificação cobre selo, modal,
+  continuar, sair sem salvar, registro novo, seleção interna, modal e troca de
+  aba saindo de Mapas.
 
 ## Arquitetura
 

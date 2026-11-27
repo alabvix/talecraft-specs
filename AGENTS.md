@@ -5,6 +5,26 @@
 > como `src/`, `src-tauri/`, `scripts/`, `package.json` e `docs/setup.md` citados
 > abaixo pertencem ao repositório do aplicativo, não a este.
 
+> **Fechamento (27/11/2026 — RF020 alterações pendentes):** o RF020 cria a
+> guarda global de alterações não salvas. Todas as páginas editáveis registram a
+> pendência, o app mostra o selo **Alterações não salvas** e intercepta
+> navegação, troca de livro, seleções internas, modais, recarga e fechamento da
+> janela com a modal **Continuar editando / Sair sem salvar**. Cobre Dados do
+> Livro, Personagem, Mundo, Capítulo, vínculo Personagem–Livro, Mapa e modais.
+> Sem migração; capability com `core:window:allow-close`/`allow-destroy`.
+> `openspec validate --all` **19/19** e `verificar-rf020` **26/26**. Change
+> arquivado em `2026-11-27-rf020-alteracoes-pendentes`. **Nenhum change ativo.**
+>
+> **Fechamento (27/11/2026 — listas de Dados do Livro):** o RF011 ganhou os
+> gêneros **Aventura**, **Suspense** e **Thriller**, as listas de subgêneros
+> ampliadas (Ficção Científica 12, Fantasia 19, Terror 10, Aventura 6, Suspense
+> 6, Thriller 7) e o campo opcional **Tipo de Narrativa** (**Romance**,
+> **Novela**, **Conto**, **Fábula** e **Mito**). A migração **v25** recria
+> `livro` e `livro_subgenero` para ampliar os `CHECK`s e adicionar
+> `tipo_narrativa`. Documento, `book-workspace` e `database-foundation`
+> atualizados; `openspec validate --all` **18/18** e `verificar-rf011` **43/43**.
+> **Nenhum change ativo.**
+>
 > **Fechamento (24/11/2026 — RF015/RF017):** o change
 > `rf015-dados-complementares-cenarios-multiplos` foi implementado, validado e
 > **arquivado** em
@@ -200,7 +220,7 @@ talecraft/
 │   ├── src/main.rs            binário
 │   ├── src/lib.rs             comandos Tauri + estado gerenciado do banco
 │   ├── src/banco.rs           infraestrutura do SQLite (RF003–RF019)
-│   ├── src/banco/migracoes.rs DDL versionado (v1-v24)
+│   ├── src/banco/migracoes.rs DDL versionado (v1-v25)
 │   ├── src/erro.rs            ErroDominio + CodigoErro + Resultado<T>
 │   ├── src/test_support.rs    DiretorioTemporario (tempfile, cfg test)
 │   ├── src/personagem.rs      domínio dos personagens (RF004)
@@ -232,7 +252,7 @@ talecraft/
 │   ├── verificar-rf008.mjs    entradas do mundo: abas, tabela e regras (21/21)
 │   ├── verificar-rf009.mjs    facções: aba, associação e reflexo (16/16)
 │   ├── verificar-rf010.mjs    Meus Livros em estado vazio e listagem real (18/18)
-│   ├── verificar-rf011.mjs    página do livro, Dados Gerais e listagem (40/40)
+│   ├── verificar-rf011.mjs    página do livro, Dados Gerais e listagem (43/43)
 │   ├── verificar-rf012.mjs    aba Resumo, textos longos e sem Descartar (15/15)
 │   ├── verificar-rf013.mjs    abas Sinopse/Tema/Conflito/Voz e Humor (15/15)
 │   ├── verificar-rf014.mjs    personagens do livro: elenco, vínculo e métricas (47/47)
@@ -240,7 +260,8 @@ talecraft/
 │   ├── verificar-rf016.mjs    gráficos: progressão, arcos e marcadores (14/14)
 │   ├── verificar-rf017.mjs    Worldbuilding do livro: abas e associação (26/26)
 │   ├── verificar-rf018.mjs    localidades: imagem, tipo e hierarquia (17/17)
-│   ├── verificar-rf019.mjs    mapas do mundo, editor, livro e PDF (29/29)
+│   ├── verificar-rf019.mjs    mapas do mundo, editor, livro e PDF (43/43)
+│   ├── verificar-rf020.mjs    alterações pendentes: selo, navegação e modais (26/26)
 │   └── verificar-janela-maximizada.mjs  janela maximizada com barra (3/3)
 ├── index.html                 HTML do Vite (monta o React)
 ├── vite.config.js             configuração do Vite (porta 1420)
@@ -1767,11 +1788,11 @@ usuário, renderizada no servidor com `<html th:attr="data-theme=${prefs.tema}">
   `character-library` (RF004); `family-tree` (RF005); `character-sheet-export`
   (RF006); `world-library` e `world-sheet-export` (RF007); `world-entries`
   (RF008); `factions` (RF009); `book-library` (RF010/RF011); `book-workspace`
-  (RF011–RF019). São **18** capabilities.
-  `openspec validate --all` → 18 passed, 0 failed.
+  (RF011–RF019); `unsaved-changes` (RF020). São **19** capabilities.
+  `openspec validate --all` → 19 passed, 0 failed.
 - **Comandos:** `npm run tauri dev` (executa), `npm run tauri build`
   (compila → `src-tauri/target/release/talecraft.exe` + MSI/NSIS),
-  `npm run verificar:rust` (fmt + Clippy `-D warnings` + 183 testes) e
+  `npm run verificar:rust` (fmt + Clippy `-D warnings` + 185 testes) e
   `cargo test --manifest-path src-tauri/Cargo.toml --lib` (testes isolados).
 - **Guia de ambiente** em `documents/setup.md`.
 - **Comandos Rust (70 no total):** `mensagem_inicial` (RF001),
@@ -1783,14 +1804,13 @@ usuário, renderizada no servidor com `<html th:attr="data-theme=${prefs.tema}">
   (RF017), os três de localidades (RF018), os cinco de mapas do mundo (RF019) e
   `montar_documento_mundo` (Documento do Mundo completo). Todos no
   `invoke_handler`.
-- **Estado em 24/11/2026:** banco na **v24** (`capitulo_cenario`), **183 testes
-  Rust**, verificadores RF015 **31/31**, RF017 **28/28**, RF018 **17/17** e
-  RF019 **43/43**. O change
-  `rf015-dados-complementares-cenarios-multiplos` está **arquivado**; nenhum
-  change ativo.
-- **Pendências conhecidas do app:** RF001–RF019 concluídos, validados e
-  **ARQUIVADOS**. O documento hoje define RF001–RF019; os próximos requisitos
-  (RF020+) ainda precisam ser escritos antes de virarem change.
+- **Estado em 27/11/2026:** banco na **v25**, RF020 implementado, **185 testes
+  Rust**, `verificar-rf011` **43/43**, `verificar-rf020` **26/26**,
+  `openspec validate --all` **19/19**. Nenhum change ativo.
+- **Pendências conhecidas do app:** RF001–RF020 concluídos e validados; os
+  RF001–RF019 estão **ARQUIVADOS** e o RF020 foi registrado diretamente nas
+  specs consolidadas. O documento hoje define RF001–RF020; os próximos
+  requisitos (RF021+) ainda precisam ser escritos antes de virarem change.
 
 ### Protótipo (referência visual — HTML + CSS)
 

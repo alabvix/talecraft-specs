@@ -536,3 +536,21 @@ O sistema SHALL evoluir o esquema para a **v24** por um passo **aditivo** que cr
 - **WHEN** um dos mundos é removido do livro
 - **THEN** somente os cenários daquele mundo saem na mesma transação, o capítulo continua com os cenários do outro mundo e a contagem informa capítulos distintos afetados (RF017-RN006, RF017-RN015, RF017-CA011)
 
+### Requirement: Migração v25 dos gêneros, subgêneros e tipo de narrativa
+O sistema SHALL evoluir o esquema para a **v25** por um passo **aditivo** que recria `livro` com o `CHECK` de `genero_principal` ampliado para **Ficção Científica**, **Terror**, **Fantasia**, **Aventura**, **Suspense** e **Thriller** e com a coluna anulável `tipo_narrativa` limitada a **Romance**, **Novela**, **Conto**, **Fábula** e **Mito**, e que recria `livro_subgenero` com o `CHECK` ampliado para a união dos subgêneros dos seis gêneros, copiando os livros, subgêneros, textos e datas existentes sem editar os passos publicados (RF011-RN003, RF011-RN004, RF011-RN019, RF011-CA007, RF011-CA008, RF011-CA024).
+
+#### Scenario: Banco v24 migra para a v25
+- **GIVEN** um banco na v24 com livros, subgêneros, humores, elenco e capítulos
+- **WHEN** o aplicativo abre e aplica as migrações
+- **THEN** o esquema fica na v25, os registros e os ids são preservados e os campos `tipo_narrativa` dos livros existentes ficam nulos (RF011-RN003, RF011-RN004, RF011-RN019)
+
+#### Scenario: Novos gêneros e subgêneros aceitos
+- **GIVEN** o esquema está na v25
+- **WHEN** uma gravação insere os gêneros **Aventura**, **Suspense** e **Thriller** e os subgêneros novos de cada lista
+- **THEN** o `CHECK` aceita; um gênero ou subgênero fora das listas continua recusado (RF011-RN003, RF011-RN004)
+
+#### Scenario: Tipo de Narrativa restrito à lista
+- **GIVEN** a tabela `livro` está na v25
+- **WHEN** uma gravação tenta inserir um `tipo_narrativa` fora de **Romance**, **Novela**, **Conto**, **Fábula** e **Mito**
+- **THEN** o `CHECK` recusa e a coluna aceita `NULL` para **Não definido** (RF011-RN019, RF011-CA024)
+

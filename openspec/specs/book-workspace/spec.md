@@ -85,7 +85,7 @@ O sistema SHALL exibir no **Painel do Livro** o título do livro, um subtítulo 
 - **THEN** o painel **Curva de Progressão por Capítulo** permanece visível e informa **Ainda não existem dados**, sem gráfico quebrado (RF016-TL006, RF016-RN011, RF016-CA016)
 
 ### Requirement: Dados do Livro com Tab Panel
-O sistema SHALL exibir a página **Dados do Livro** com o componente reutilizável **Tab Panel**, com as abas **Dados Gerais**, **Resumo**, **Sinopse**, **Tema**, **Conflito** e **Voz Narrativa/Tom/Tempo** nesta ordem e **Dados Gerais** selecionada ao abrir; a aba **Dados Gerais** SHALL conter título, gênero principal, subgêneros, faixa de público, idioma e o período da história (**De** e **Até**), com **De** e **Até** lado a lado e aceitando somente dígitos, embora o período seja gravado como texto; valores legados em texto livre SHALL ser exibidos intactos, sinalizados e convertidos apenas por ação explícita do escritor, sem filtro destrutivo no primeiro caractere digitado; a página SHALL ter somente a ação **Salvar**, sem o botão **Descartar** nem ação equivalente; a lista de subgêneros de **Fantasia** SHALL conter **Alta Fantasia**, **Fantasia Sombria**, **Distopia**, **Fantasia Urbana**, **Romantasia**, **Gótico**, **Baixa Fantasia**, **Grindark**, **Mitológica**, **Histórica**, **Científica** e **Espada e Feitiçaria**; a seleção de subgêneros SHALL ser preservada por gênero enquanto o livro não for salvo, e ao voltar a um gênero os subgêneros já marcados — inclusive os salvos — SHALL reaparecer selecionados (RF011-TL004, RF011-RN004, RF011-RN012, RF011-RN018, RF012-TL001, RF012-TL003, RF012-RN005, RF013-TL001, RF011-FL004, RF011-FL009, RF011-CA008, RF011-CA009, RF011-CA015, RF011-CA023, RF012-CA001, RF012-CA006, RF013-CA001).
+O sistema SHALL exibir a página **Dados do Livro** com o componente reutilizável **Tab Panel**, com as abas **Dados Gerais**, **Resumo**, **Sinopse**, **Tema**, **Conflito** e **Voz Narrativa/Tom/Tempo** nesta ordem e **Dados Gerais** selecionada ao abrir; a aba **Dados Gerais** SHALL conter título, gênero principal, subgêneros, tipo de narrativa, faixa de público, idioma e o período da história (**De** e **Até**), com **De** e **Até** lado a lado e aceitando somente dígitos, embora o período seja gravado como texto; valores legados em texto livre SHALL ser exibidos intactos, sinalizados e convertidos apenas por ação explícita do escritor, sem filtro destrutivo no primeiro caractere digitado; o **Gênero Principal** SHALL oferecer **Ficção Científica**, **Terror**, **Fantasia**, **Aventura**, **Suspense** e **Thriller**; o **Tipo de Narrativa** SHALL oferecer **Romance**, **Novela**, **Conto**, **Fábula** e **Mito** como lista opcional; a lista de subgêneros de **Fantasia** SHALL conter **Alta Fantasia**, **Fantasia Sombria**, **Distopia**, **Fantasia Urbana**, **Romantasia**, **Gótico**, **Baixa Fantasia**, **Grindark**, **Mitológica**, **Histórica**, **Científica**, **Espada e Feitiçaria**, **Épico**, **Sobrenatural**, **Político**, **Noir**, **Folk**, **Comédia** e **Adulto**; a lista de **Terror** SHALL conter **Psicológico**, **Sobrenatural**, **Gótico**, **Cósmico**, **Slasher**, **Gore**, **Folk**, **Noir**, **Comédia** e **Adulto**; **Aventura** SHALL conter **Épico**, **Sobrenatural**, **Político**, **Folk**, **Comédia** e **Histórico**; **Suspense** SHALL conter **Político**, **Noir**, **Psicológico**, **Sobrenatural**, **Cósmico** e **Adulto**; **Thriller** SHALL conter **Político**, **Noir**, **Psicológico**, **Slasher**, **Gore**, **Cósmico** e **Adulto**; a página SHALL ter somente a ação **Salvar**, sem o botão **Descartar** nem ação equivalente; a seleção de subgêneros SHALL ser preservada por gênero enquanto o livro não for salvo, e ao voltar a um gênero os subgêneros já marcados — inclusive os salvos — SHALL reaparecer selecionados (RF011-TL004, RF011-RN004, RF011-RN012, RF011-RN018, RF011-RN019, RF012-TL001, RF012-TL003, RF012-RN005, RF013-TL001, RF011-FL004, RF011-FL009, RF011-CA008, RF011-CA009, RF011-CA015, RF011-CA023, RF011-CA024, RF012-CA001, RF012-CA006, RF013-CA001).
 
 #### Scenario: Seis abas na ordem
 - **GIVEN** a página Dados do Livro está aberta
@@ -99,8 +99,8 @@ O sistema SHALL exibir a página **Dados do Livro** com o componente reutilizáv
 
 #### Scenario: Listas fechadas
 - **GIVEN** a aba **Dados Gerais** está aberta
-- **WHEN** o escritor abre os controles de gênero, faixa de público e idioma
-- **THEN** vê exatamente as opções previstas no requisito (RF011-CA007, RF011-CA010, RF011-CA011)
+- **WHEN** o escritor abre os controles de gênero, tipo de narrativa, faixa de público e idioma
+- **THEN** vê exatamente as opções previstas no requisito (RF011-CA007, RF011-CA010, RF011-CA011, RF011-CA024)
 
 #### Scenario: Período da história
 - **GIVEN** a aba **Dados Gerais** está aberta
@@ -119,13 +119,23 @@ O sistema SHALL exibir a página **Dados do Livro** com o componente reutilizáv
 
 #### Scenario: Subgêneros filtrados pelo gênero
 - **GIVEN** a aba **Dados Gerais** está aberta
-- **WHEN** o escritor escolhe **Ficção Científica**, **Fantasia** ou **Terror**
+- **WHEN** o escritor escolhe **Ficção Científica**, **Fantasia**, **Terror**, **Aventura**, **Suspense** ou **Thriller**
 - **THEN** a seleção múltipla de subgêneros mostra apenas a lista daquele gênero (RF011-CA008)
 
 #### Scenario: Subgêneros de Fantasia ampliados
 - **GIVEN** o escritor escolhe **Fantasia** como Gênero Principal
 - **WHEN** observa a seleção múltipla de subgêneros
-- **THEN** vê os doze valores da lista de Fantasia, incluindo **Gótico**, **Baixa Fantasia**, **Grindark**, **Mitológica**, **Histórica**, **Científica** e **Espada e Feitiçaria** (RF011-RN004, RF011-CA008)
+- **THEN** vê os dezenove valores da lista de Fantasia, incluindo **Gótico**, **Baixa Fantasia**, **Grindark**, **Mitológica**, **Histórica**, **Científica**, **Espada e Feitiçaria**, **Épico**, **Sobrenatural**, **Político**, **Noir**, **Folk**, **Comédia** e **Adulto** (RF011-RN004, RF011-CA008)
+
+#### Scenario: Subgêneros de Aventura, Suspense e Thriller
+- **GIVEN** o escritor escolhe **Aventura**, **Suspense** ou **Thriller**
+- **WHEN** observa a seleção múltipla de subgêneros
+- **THEN** vê exatamente a lista daquele gênero, com **Histórico** em Aventura, **Sobrenatural** em Suspense e **Slasher** e **Gore** em Thriller (RF011-RN004, RF011-CA008)
+
+#### Scenario: Tipo de Narrativa opcional
+- **GIVEN** a aba **Dados Gerais** está aberta
+- **WHEN** o escritor abre o controle **Tipo de Narrativa**
+- **THEN** vê **Não definido**, **Romance**, **Novela**, **Conto**, **Fábula** e **Mito**, e pode deixar o campo sem valor (RF011-RN019, RF011-CA024)
 
 #### Scenario: Voltar ao gênero preserva os subgêneros salvos
 - **GIVEN** um livro salvo com **Ficção Científica** e os subgêneros **Hard SciFi** e **Space Opera** marcados
@@ -148,7 +158,7 @@ O sistema SHALL exibir a página **Dados do Livro** com o componente reutilizáv
 - **THEN** encontra somente **Salvar**, sem **Descartar** e sem ação equivalente (RF012-TL003, RF012-RN005, RF012-CA006)
 
 ### Requirement: Salvar o livro e os dados gerais
-O sistema SHALL validar o título como obrigatório e único sem diferenciar maiúsculas, aceitar os demais campos como opcionais e gravar o livro, os subgêneros, o período da história, os textos das abas, as listas de voz narrativa e o humor em uma transação; período legado em texto livre SHALL ser preservado inalterado ao salvar, com aviso de que precisa ser ajustado, sem bloquear a gravação dos demais dados (RF011-FL002, RF011-RN002 a RF011-RN007, RF011-RN018, RF012-RN003, RF013-RN003, RF013-RN004, RF013-CA007, RF013-CA009).
+O sistema SHALL validar o título como obrigatório e único sem diferenciar maiúsculas, aceitar os demais campos como opcionais e gravar o livro, os subgêneros, o tipo de narrativa, o período da história, os textos das abas, as listas de voz narrativa e o humor em uma transação; período legado em texto livre SHALL ser preservado inalterado ao salvar, com aviso de que precisa ser ajustado, sem bloquear a gravação dos demais dados (RF011-FL002, RF011-RN002 a RF011-RN007, RF011-RN018, RF011-RN019, RF012-RN003, RF013-RN003, RF013-RN004, RF013-CA007, RF013-CA009).
 
 #### Scenario: Título obrigatório
 - **GIVEN** o livro está em modo de criação e o título está vazio
@@ -169,6 +179,11 @@ O sistema SHALL validar o título como obrigatório e único sem diferenciar mai
 - **GIVEN** o escritor preencheu **De** e **Até**
 - **WHEN** clica em **Salvar**
 - **THEN** os dois valores são gravados e relidos com o restante dos dados (RF011-RN018, RF011-CA023)
+
+#### Scenario: Tipo de Narrativa gravado
+- **GIVEN** o escritor escolheu **Conto** em **Tipo de Narrativa**
+- **WHEN** clica em **Salvar** e reabre o livro
+- **THEN** o valor continua selecionado e os livros sem escolha permanecem como **Não definido** (RF011-RN019, RF011-CA024)
 
 #### Scenario: Período legado preservado ao salvar
 - **GIVEN** um livro com período em texto livre, anterior ao ajuste numérico
