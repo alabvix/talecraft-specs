@@ -202,7 +202,12 @@ arco em cada livro** passaram a ser preenchidos pelo RF014: o painel mostra os
 livros vinculados e o papel do personagem, e a curva continua sem dados até os
 capítulos serem cadastrados.
 
-O campo listbox Filtrar Por Livro não deve apresentar ainda nenhum dado.
+O campo listbox **Filtrar Por Livro** deve oferecer **Todos os livros**,
+**Sem livro** e cada livro cadastrado. **Todos os livros** mostra todos os
+personagens, inclusive os sem vínculo; **Sem livro** mostra somente os que não
+participam de nenhum livro; um livro específico mostra somente os personagens
+vinculados a ele. O filtro combina com a busca por nome e, sem livros
+cadastrados, permanece desabilitado exibindo **Nenhum livro cadastrado**.
 
 Protótipo da tela de personagens: C:/Users/alabh/workspace/apps/java/talecraft/prototype/personagens-biblioteca.html
 - **RF004-TL002** — Tela de Detalhe de Personagem: Essa tela lista os dados do personagem, conforme o protótipo em: file:///C:/Users/alabh/workspace/apps/java/talecraft/prototype/personagem.html
@@ -243,6 +248,7 @@ Ela deve abrir como um ajanela Modal, listando os personagens cadastrados em uma
 - **RF004-RN007** — Sem autorrelação: Um personagem não pode ter uma relação consigo mesmo.
 - **RF004-RN008** — Relação única por par: Não pode haver mais de uma relação entre o mesmo par de personagens; ao selecionar um personagem já relacionado, a relação existente é atualizada em vez de duplicada.
 - **RF004-RN009** — Sem exclusão neste requisito: A exclusão de personagens não faz parte deste requisito; nenhum personagem é excluído nesta etapa.
+- **RF004-RN010** — Filtro por livro: o campo **Filtrar por livro** usa os vínculos de `livro_personagem` e combina com a busca por nome. **Todos os livros** inclui os personagens sem vínculo; **Sem livro** mostra apenas os sem vínculo; um livro específico mostra apenas os personagens associados a ele. O filtro não altera a ficha global nem o papel do personagem no livro.
 
 #### Critérios de Aceite
 
@@ -255,7 +261,7 @@ Ela deve abrir como um ajanela Modal, listando os personagens cadastrados em uma
 - **RF004-CA007** — Acesso ao detalhe: Clicar em um card ou no nome de um personagem (na exibição em lista) abre a tela de detalhe do personagem selecionado.
 - **RF004-CA008** — Detalhe do personagem: A tela de detalhe exibe os dados do personagem e permite editá-los e salvar as alterações.
 - **RF004-CA009** — Vínculos e curva na ficha global: a tela de detalhe exibe, no card de Vínculos com Livros, os livros aos quais o personagem está associado com o Papel e o Total de Capítulos em que aparece (0 enquanto os capítulos não existem); a seção de Curva de Arco em cada livro permite escolher um livro vinculado e exibe o gráfico de Evolução do Personagem daquele livro; sem dados, informa que ainda não existem dados. Sem vínculos, o card fica retraído e as duas áreas ficam vazias (ajustado pelo RF014).
-- **RF004-CA010** — Filtrar por livro vazio: O campo de seleção "Filtrar por livro" da tela principal não apresenta nenhuma opção de livro cadastrado.
+- **RF004-CA010** — Filtrar por livro: o campo de seleção **Filtrar por livro** lista **Todos os livros**, **Sem livro** e os livros cadastrados. **Todos os livros** inclui personagens sem vínculo; **Sem livro** lista somente os não vinculados; ao escolher um livro, a lista mostra somente os personagens associados a ele. O filtro combina com a busca e, sem livros cadastrados, o controle fica desabilitado com **Nenhum livro cadastrado**.
 - **RF004-CA011** — Painel de relações: A tela de detalhe exibe o painel de Relações Globais, listando os personagens relacionados do personagem atual.
 - **RF004-CA012** — Gerenciar relações: O botão Gerenciar Relações abre a janela modal de Relações de Personagem.
 - **RF004-CA013** — Lista de personagens na modal: A janela modal lista os personagens cadastrados com uma versão reduzida da imagem (quando existir), o nome e o seletor de nível de relação com os oito tipos previstos.
@@ -437,7 +443,7 @@ A tela deve permitir a busca de mundos pelo nome, usando a barra de busca geral,
 Deve permitir iniciar a inclusão de um novo mundo, pelo botão **Novo mundo** no cabeçalho e pelo card "Novo mundo" (card tracejado, como no protótipo).
 
 A listagem deve oferecer:
-- **Filtrar por livro** — mesmo controle da tela de Personagens; sem opções enquanto a entidade Livro não existir.
+- **Filtrar por livro** — permanece sem opções e desabilitado neste requisito; o filtro por livro da tela de Personagens é tratado no RF004.
 - **Filtrar por tipo** — pelos quatro valores de Tipo de Mundo.
 - **Filtrar por gênero** — pelos nove gêneros previstos.
 
@@ -491,7 +497,7 @@ Referência visual: `prototype/mundo-kepler.html`, reduzida aos elementos deste 
 - **RF007-RN006** — Ajuda do Nível Tecnológico: o rótulo do campo tem um controle **?** que, ao receber o mouse ou o foco de teclado, exibe um quadro flutuante com as descrições dos cinco níveis. O quadro não bloqueia a edição e fecha ao sair do controle. O controle informa por rótulo acessível o que faz.
 - **RF007-RN007** — Gêneros fechados e múltiplos: o Gênero deve ser escolhido entre os nove valores previstos — Alta Fantasia, Fantasia Sombria, Cyberpunk, SteamPunk, Urbano, Sci-Fi, SolarPunk, Sobrenatural e Gótico. É permitido selecionar mais de um, sem repetição, e nenhum é obrigatório.
 - **RF007-RN008** — Filtros combinados: os filtros de Tipo e de Gênero usam as listas fechadas e podem ser combinados entre si e com a busca pelo Nome. A busca não diferencia maiúsculas de minúsculas.
-- **RF007-RN009** — Filtro por livro sem dados: como a entidade Livro ainda não existe, o controle **Filtrar por livro** permanece sem opções e desabilitado, exibindo "Nenhum livro cadastrado", como na tela de Personagens.
+- **RF007-RN009** — Filtro por livro sem dados: o controle **Filtrar por livro** de Worldbuilding permanece sem opções e desabilitado, exibindo "Nenhum livro cadastrado"; o filtro funcional existe apenas na tela de Personagens (RF004).
 - **RF007-RN010** — Imagem exige mundo salvo: a imagem só pode ser associada quando o mundo já existe no banco. Um mundo sem imagem exibe um espaço reservado.
 - **RF007-RN011** — Imagem persistida: ao associar uma imagem, o arquivo é copiado para `<app_data_dir>/mundos/` e o banco guarda o caminho relativo (`mundos/<id>.<ext>`); o arquivo permanece disponível após fechar e reabrir a aplicação.
 - **RF007-RN012** — Limite e formato da imagem: a imagem aceita arquivos JPG, PNG ou WEBP de até 4 MB; arquivos maiores ou de formato não suportado são recusados com mensagem útil, sem travar a aplicação.

@@ -42,7 +42,7 @@ O sistema SHALL exigir o preenchimento do **Nome** e SHALL impedir a gravação 
   (RF004-RN005)
 
 ### Requirement: Lista de personagens com busca e visualização
-A tela principal de Personagens SHALL listar os personagens cadastrados, permitindo **alternar entre a exibição em cards e em lista**, **buscar pelo nome** pela barra de busca, **iniciar a inclusão de um novo personagem** e SHALL exibir no rodapé de cada card a **quantidade de livros** aos quais o personagem está vinculado — **0 livros** quando não houver — em vez de um valor fixo (RF004-TL001, RF004-CA004, RF004-CA005, RF004-CA006, RF014-TL007, RF014-RN015, RF014-CA018).
+A tela principal de Personagens SHALL listar os personagens cadastrados, permitindo **alternar entre a exibição em cards e em lista**, **buscar pelo nome** pela barra de busca, **filtrar por livro** com as opções **Todos os livros**, **Sem livro** e cada livro cadastrado, **iniciar a inclusão de um novo personagem** e SHALL exibir no rodapé de cada card a **quantidade de livros** aos quais o personagem está vinculado — **0 livros** quando não houver — em vez de um valor fixo. **Todos os livros** SHALL incluir os personagens sem vínculo; **Sem livro** SHALL mostrar somente os não vinculados; um livro específico SHALL mostrar somente os personagens associados a ele; o filtro SHALL combinar com a busca (RF004-TL001, RF004-CA004, RF004-CA005, RF004-CA006, RF004-CA010, RF004-RN010, RF014-TL007, RF014-RN015, RF014-CA018).
 
 #### Scenario: Alternar entre cards e lista
 - **GIVEN** a tela principal de Personagens está aberta com personagens cadastrados
@@ -457,7 +457,7 @@ casal (RF005-RN008, RF005-CA012).
 - **THEN** os filhos aparecem abaixo do casal (RF005-CA012)
 
 ### Requirement: Vínculos e arco por livro na ficha global
-A tela de detalhe SHALL exibir, no painel retrátil **Vínculos com Livros**, os livros aos quais o personagem está associado, com as colunas **Livro**, **Papel** e **Total de Capítulos em que aparece** — a contagem real dos capítulos do livro em que o personagem atua, zero quando não houver — com o **nome do livro** como **link** para a página daquele livro, e SHALL exibir no quadro **Curva de arco em cada livro** uma caixa de seleção com os livros vinculados, começando no primeiro livro, que ao ser trocada SHALL desenhar o gráfico **Evolução de Personagem** daquele livro, filtrando o arco pelo personagem da ficha; sem aparições ou eventos, o quadro SHALL mostrar **Ainda não existem dados**; sem vínculos, o painel SHALL abrir **retraído** e as duas áreas SHALL ficar vazias (RF004-CA009, RF006-RN001 a RF006-RN003, RF014-TL007, RF014-RN010, RF014-RN015, RF014-RN016, RF014-CA018, RF014-CA019, RF015-RN009, RF015-CA013, RF016-TL003, RF016-RN004, RF016-CA005). O campo **Filtrar por livro** da tela principal SHALL continuar sem opções, pois a lista de livros nesse filtro pertence a requisito posterior (RF004-CA010).
+A tela de detalhe SHALL exibir, no painel retrátil **Vínculos com Livros**, os livros aos quais o personagem está associado, com as colunas **Livro**, **Papel** e **Total de Capítulos em que aparece** — a contagem real dos capítulos do livro em que o personagem atua, zero quando não houver — com o **nome do livro** como **link** para a página daquele livro, e SHALL exibir no quadro **Curva de arco em cada livro** uma caixa de seleção com os livros vinculados, começando no primeiro livro, que ao ser trocada SHALL desenhar o gráfico **Evolução de Personagem** daquele livro, filtrando o arco pelo personagem da ficha; sem aparições ou eventos, o quadro SHALL mostrar **Ainda não existem dados**; sem vínculos, o painel SHALL abrir **retraído** e as duas áreas SHALL ficar vazias (RF004-CA009, RF006-RN001 a RF006-RN003, RF014-TL007, RF014-RN010, RF014-RN015, RF014-RN016, RF014-CA018, RF014-CA019, RF015-RN009, RF015-CA013, RF016-TL003, RF016-RN004, RF016-CA005).
 
 #### Scenario: Painel com vínculos
 - **GIVEN** um personagem está associado a dois livros, com papéis diferentes
@@ -499,8 +499,28 @@ A tela de detalhe SHALL exibir, no painel retrátil **Vínculos com Livros**, os
 - **WHEN** o escritor aciona o ícone do cabeçalho, por clique ou por teclado
 - **THEN** o painel expande, sem recarregar a tela nem perder dados do formulário, e o ícone informa por rótulo acessível o estado atual (RF006-RN001, RF006-CA001, RF006-CA004, RF006-CA005)
 
-#### Scenario: Filtro por livro sem opções
-- **GIVEN** a tela principal de Personagens está aberta
+#### Scenario: Filtrar por livro
+- **GIVEN** existem dois livros cadastrados e personagens vinculados a eles
+- **WHEN** o escritor escolhe um livro no campo **Filtrar por livro**
+- **THEN** a lista mostra somente os personagens associados àquele livro (RF004-CA010, RF004-RN010)
+
+#### Scenario: Personagens sem livro
+- **GIVEN** existe personagem sem vínculo com nenhum livro
+- **WHEN** o escritor escolhe **Sem livro** no filtro
+- **THEN** aparecem somente os personagens sem vínculo; em **Todos os livros** eles também aparecem junto com os vinculados (RF004-CA010, RF004-RN010)
+
+#### Scenario: Busca combinada com o filtro de livro
+- **GIVEN** o escritor selecionou um livro no filtro e digitou parte de um nome
+- **WHEN** a lista é atualizada
+- **THEN** aparecem somente os personagens daquele livro cujo nome corresponde à busca (RF004-CA006, RF004-CA010, RF004-RN010)
+
+#### Scenario: Livro sem personagens
+- **GIVEN** existe um livro cadastrado sem personagens associados
+- **WHEN** o escritor o seleciona no filtro
+- **THEN** a lista mostra o estado vazio de personagens, sem erro (RF004-CA010)
+
+#### Scenario: Filtro sem livros cadastrados
+- **GIVEN** não existe nenhum livro cadastrado
 - **WHEN** o escritor abre o campo **Filtrar por livro**
-- **THEN** não há nenhum livro disponível para seleção (RF004-CA010)
+- **THEN** o controle permanece desabilitado exibindo **Nenhum livro cadastrado** (RF004-CA010)
 

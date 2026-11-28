@@ -5,6 +5,14 @@
 > como `src/`, `src-tauri/`, `scripts/`, `package.json` e `docs/setup.md` citados
 > abaixo pertencem ao repositório do aplicativo, não a este.
 
+> **Fechamento (28/11/2026 — filtro de Personagens por livro):** a lista
+> principal de Personagens ganhou o filtro **Filtrar por livro** com **Todos os
+> livros**, **Sem livro** e os livros cadastrados, combinável com a busca.
+> **Todos** inclui os sem vínculo; **Sem livro** mostra só os não vinculados.
+> `listar_personagens` ganhou `livro_id`/`sem_livro`, sem migração.
+> `verificar-rf004` **26/26**, **186 testes Rust** e change arquivado em
+> `2026-11-28-rf004-filtro-personagens-por-livro`.
+>
 > **Fechamento (27/11/2026 — RF020 alterações pendentes):** o RF020 cria a
 > guarda global de alterações não salvas. Todas as páginas editáveis registram a
 > pendência, o app mostra o selo **Alterações não salvas** e intercepta
@@ -244,7 +252,7 @@ talecraft/
 │   ├── verificar-rust.ps1     cargo fmt + clippy -D warnings + testes
 │   ├── verificar-rf002.mjs    interface, navegação, temas e splash (20/20)
 │   ├── verificar-rf003.mjs    inicialização do banco (3/3)
-│   ├── verificar-rf004.mjs    personagens: lista, busca, detalhe, modal, retrato (20/20)
+│   ├── verificar-rf004.mjs    personagens: lista, busca, filtro por livro, detalhe e retrato (26/26)
 │   ├── verificar-rf005.mjs    relações bidirecionais e árvore familiar (29/29)
 │   ├── verificar-rf005-persistencia.mjs  RF005 sobrevive a fechar e reabrir (4/4)
 │   ├── verificar-rf006.mjs    painel retrátil, ficha em PDF e cor dos botões (29/29)
@@ -1792,7 +1800,7 @@ usuário, renderizada no servidor com `<html th:attr="data-theme=${prefs.tema}">
   `openspec validate --all` → 19 passed, 0 failed.
 - **Comandos:** `npm run tauri dev` (executa), `npm run tauri build`
   (compila → `src-tauri/target/release/talecraft.exe` + MSI/NSIS),
-  `npm run verificar:rust` (fmt + Clippy `-D warnings` + 185 testes) e
+  `npm run verificar:rust` (fmt + Clippy `-D warnings` + 186 testes) e
   `cargo test --manifest-path src-tauri/Cargo.toml --lib` (testes isolados).
 - **Guia de ambiente** em `documents/setup.md`.
 - **Comandos Rust (70 no total):** `mensagem_inicial` (RF001),
@@ -1804,8 +1812,9 @@ usuário, renderizada no servidor com `<html th:attr="data-theme=${prefs.tema}">
   (RF017), os três de localidades (RF018), os cinco de mapas do mundo (RF019) e
   `montar_documento_mundo` (Documento do Mundo completo). Todos no
   `invoke_handler`.
-- **Estado em 27/11/2026:** banco na **v25**, RF020 implementado, **185 testes
-  Rust**, `verificar-rf011` **43/43**, `verificar-rf020` **26/26**,
+- **Estado em 28/11/2026:** banco na **v25**, RF020 e o filtro de Personagens
+  por livro implementados, **186 testes Rust**, `verificar-rf004` **26/26**,
+  `verificar-rf011` **43/43**, `verificar-rf020` **26/26**,
   `openspec validate --all` **19/19**. Nenhum change ativo.
 - **Pendências conhecidas do app:** RF001–RF020 concluídos e validados; os
   RF001–RF019 estão **ARQUIVADOS** e o RF020 foi registrado diretamente nas
