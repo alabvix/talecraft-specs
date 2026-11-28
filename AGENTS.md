@@ -5,6 +5,21 @@
 > como `src/`, `src-tauri/`, `scripts/`, `package.json` e `docs/setup.md` citados
 > abaixo pertencem ao repositório do aplicativo, não a este.
 
+> **Fechamento (28/11/2026 — Configurações e escala de leitura):** o RF022
+> adiciona **Configurações** na topbar, com cinco níveis de escala (90% a 140%)
+> aplicados pelo zoom do WebView, persistidos em `localStorage` e restauráveis.
+> As janelas de documento não recebem zoom. Nova permissão
+> `core:webview:allow-set-webview-zoom`; sem migração. `verificar-rf022`
+> **11/11** e change arquivado em
+> `2026-11-28-rf022-configuracoes-escala-leitura`.
+>
+> **Fechamento (28/11/2026 — criação no livro):** o RF021 permite criar
+> **Personagem** e **Mundo** a partir das seções do livro. Os formulários
+> globais completos abrem em overlay, o registro é associado automaticamente e
+> o item criado fica em foco (vínculo do personagem ou aba do mundo). O overlay
+> participa da guarda do RF020; sem migração. `verificar-rf021` **13/13** e
+> change arquivado em `2026-11-28-rf021-criacao-personagem-mundo-no-livro`.
+>
 > **Fechamento (28/11/2026 — filtro de Personagens por livro):** a lista
 > principal de Personagens ganhou o filtro **Filtrar por livro** com **Todos os
 > livros**, **Sem livro** e os livros cadastrados, combinável com a busca.
@@ -270,6 +285,8 @@ talecraft/
 │   ├── verificar-rf018.mjs    localidades: imagem, tipo e hierarquia (17/17)
 │   ├── verificar-rf019.mjs    mapas do mundo, editor, livro e PDF (43/43)
 │   ├── verificar-rf020.mjs    alterações pendentes: selo, navegação e modais (26/26)
+│   ├── verificar-rf021.mjs    criação de personagem/mundo no livro e overlay (13/13)
+│   ├── verificar-rf022.mjs    Configurações e escala de leitura (11/11)
 │   └── verificar-janela-maximizada.mjs  janela maximizada com barra (3/3)
 ├── index.html                 HTML do Vite (monta o React)
 ├── vite.config.js             configuração do Vite (porta 1420)
@@ -1796,8 +1813,9 @@ usuário, renderizada no servidor com `<html th:attr="data-theme=${prefs.tema}">
   `character-library` (RF004); `family-tree` (RF005); `character-sheet-export`
   (RF006); `world-library` e `world-sheet-export` (RF007); `world-entries`
   (RF008); `factions` (RF009); `book-library` (RF010/RF011); `book-workspace`
-  (RF011–RF019); `unsaved-changes` (RF020). São **19** capabilities.
-  `openspec validate --all` → 19 passed, 0 failed.
+  (RF011-RF019); `unsaved-changes` (RF020); `in-book-creation` (RF021);
+  `settings` (RF022). São **21** capabilities.
+  `openspec validate --all` → 21 passed, 0 failed.
 - **Comandos:** `npm run tauri dev` (executa), `npm run tauri build`
   (compila → `src-tauri/target/release/talecraft.exe` + MSI/NSIS),
   `npm run verificar:rust` (fmt + Clippy `-D warnings` + 186 testes) e
@@ -1812,14 +1830,15 @@ usuário, renderizada no servidor com `<html th:attr="data-theme=${prefs.tema}">
   (RF017), os três de localidades (RF018), os cinco de mapas do mundo (RF019) e
   `montar_documento_mundo` (Documento do Mundo completo). Todos no
   `invoke_handler`.
-- **Estado em 28/11/2026:** banco na **v25**, RF020 e o filtro de Personagens
-  por livro implementados, **186 testes Rust**, `verificar-rf004` **26/26**,
-  `verificar-rf011` **43/43**, `verificar-rf020` **26/26**,
-  `openspec validate --all` **19/19**. Nenhum change ativo.
-- **Pendências conhecidas do app:** RF001–RF020 concluídos e validados; os
-  RF001–RF019 estão **ARQUIVADOS** e o RF020 foi registrado diretamente nas
-  specs consolidadas. O documento hoje define RF001–RF020; os próximos
-  requisitos (RF021+) ainda precisam ser escritos antes de virarem change.
+- **Estado em 28/11/2026:** banco na **v25**, RF020, filtro de Personagens por
+  livro, criação de personagem/mundo no livro e Configurações implementados,
+  **186 testes Rust**, `verificar-rf004` **26/26**, `verificar-rf011`
+  **43/43**, `verificar-rf020` **26/26**, `verificar-rf021` **13/13**,
+  `verificar-rf022` **11/11**, `openspec validate --all` **21/21**. Nenhum
+  change ativo.
+- **Pendências conhecidas do app:** RF001–RF022 concluídos, validados e
+  **ARQUIVADOS**. O documento hoje define RF001–RF022; os próximos requisitos
+  (RF023+) ainda precisam ser escritos antes de virarem change.
 
 ### Protótipo (referência visual — HTML + CSS)
 

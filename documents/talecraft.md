@@ -2798,6 +2798,159 @@ alterações.
   continuar, sair sem salvar, registro novo, seleção interna, modal e troca de
   aba saindo de Mapas.
 
+### RF021 - Criação de personagens e mundos a partir do livro
+
+Este requisito permite criar registros **globais** de Personagem e Mundo sem sair
+do livro. As seções **Personagens** e **Worldbuilding** do livro ganham ações de
+criação que abrem os formulários completos em uma camada sobre a página do livro,
+criam o registro global, associam-no automaticamente ao livro e abrem o item
+recém-criado.
+
+- **Data de criacao:** 28/11/2026
+
+#### Telas
+
+- **RF021-TL001** - Personagens do livro: além de **Adicionar Personagens**, a
+  seção oferece **Novo personagem**. A ação fica desabilitada em livro não salvo.
+- **RF021-TL002** - Worldbuilding do livro: além de **Associar mundos**, a seção
+  oferece **Novo mundo**, inclusive no estado vazio. A ação fica desabilitada em
+  livro não salvo.
+- **RF021-TL003** - Overlay de criação: o formulário global completo de
+  Personagem ou de Mundo é exibido sobre a página do livro, com fundo do tema
+  cobrindo toda a janela para indicar que é uma nova tela, com o botão
+  **Voltar** para cancelar e o **Salvar** do próprio formulário.
+
+#### Fluxos
+
+- **RF021-FL001** - Criar personagem no livro: **Novo personagem** abre o
+  formulário global vazio. Ao salvar, o personagem é criado na biblioteca
+  global, associado ao livro com **Papel** padrão **Não definido**, o overlay
+  fecha e o detalhe do vínculo é aberto no elenco.
+- **RF021-FL002** - Criar mundo no livro: **Novo mundo** abre o formulário global
+  vazio. Ao salvar, o mundo e a sua localidade raiz são criados, o mundo é
+  associado ao livro na ordem de associação, o overlay fecha e a aba do novo
+  mundo fica ativa.
+- **RF021-FL003** - Cancelar: **Voltar** no overlay fecha a camada sem criar
+  nada quando não há alterações; com alterações pendentes, aplica a guarda do
+  RF020.
+- **RF021-FL004** - Falha na associação: se o registro for criado mas a
+  associação falhar, o overlay fecha, o registro permanece na biblioteca global
+  e a seção informa o erro, orientando a usar **Adicionar Personagens** ou
+  **Associar mundos**.
+
+#### Regras de Negócio
+
+- **RF021-RN001** - Reutilização: a criação usa os formulários globais de
+  Personagem e Mundo, sem duplicar campos ou validações.
+- **RF021-RN002** - Associação automática: somente o registro recém-criado é
+  associado ao livro; edições posteriores do formulário global não alteram a
+  associação.
+- **RF021-RN003** - Livro salvo: não existe criação a partir do livro em modo de
+  criação; os botões ficam desabilitados e o back-end continua recusando
+  `LivroNaoSalvo` nas associações.
+- **RF021-RN004** - Item criado em foco: depois da associação, o personagem abre
+  o detalhe do vínculo e o mundo criado vira a aba ativa.
+- **RF021-RN005** - Entradas do mundo: as seis categorias e os Mapas continuam
+  sendo criados pelos controles existentes dentro da aba do mundo; este
+  requisito só cria o Mundo e a associação.
+- **RF021-RN006** - Alterações pendentes: o overlay participa da guarda global;
+  fechar com dados sujos não descarta nada sem confirmação.
+- **RF021-RN007** - Sem migração: a funcionalidade reutiliza `salvar_personagem`,
+  `salvar_mundo`, `associar_personagens_ao_livro` e `associar_mundos_ao_livro`.
+
+#### Critérios de Aceite
+
+- **RF021-CA001** - Botões: a seção Personagens mostra **Novo personagem** e a
+  seção Worldbuilding mostra **Novo mundo**, ambos habilitados apenas com livro
+  salvo.
+- **RF021-CA002** - Personagem criado: salvar o formulário cria o personagem
+  global, associa ao livro com **Não definido** e abre o detalhe do vínculo.
+- **RF021-CA003** - Mundo criado: salvar o formulário cria o mundo, a localidade
+  raiz e a associação, e ativa a aba do mundo.
+- **RF021-CA004** - Cancelar: fechar o overlay sem salvar não cria nem associa
+  registros; com dados pendentes, a modal do RF020 aparece.
+- **RF021-CA005** - Livro não salvo: os botões ficam desabilitados e nenhuma
+  associação é tentada.
+- **RF021-CA006** - Ações existentes: **Adicionar Personagens** e **Associar
+  mundos** continuam funcionando para registros já cadastrados.
+- **RF021-CA007** - Falha de associação: o registro global permanece e a seção
+  exibe aviso útil.
+- **RF021-CA008** - Sem regressão: criação/edição globais, detalhe do vínculo,
+  abas do mundo, entradas, mapas e guarda de alterações continuam funcionando.
+- **RF021-CA009** - Testes automatizados: a verificação cobre os dois overlays,
+  associação, abertura do item, cancelamento e livro não salvo.
+
+### RF022 - Configurações e escala de leitura
+
+Este requisito cria a modal **Configurações** na barra superior, sempre
+acessível na casca raiz e na casca do livro, com o ajuste global do tamanho da
+interface/texto em cinco níveis. A escala é aplicada imediatamente, persiste
+entre execuções e não interfere nos documentos exportados.
+
+- **Data de criacao:** 28/11/2026
+
+#### Telas
+
+- **RF022-TL001** - Botão **Configurações** na topbar, entre o tema e a versão,
+  com **engrenagem + rótulo**. Em larguras menores, o rótulo pode ser ocultado,
+  mantendo o ícone com `aria-label` e tooltip. O botão aparece em todas as
+  páginas da casca raiz e do livro.
+- **RF022-TL002** - Modal **Configurações** com a seção **Leitura** e o campo
+  **Tamanho do texto**, em cinco níveis: **Pequeno 90%**, **Padrão 100%**,
+  **Grande 110%**, **Muito grande 125%** e **Extra grande 140%**; inclui texto
+  de exemplo, **Restaurar padrão** e **Fechar**.
+- **RF022-TL003** - A modal fecha por **Fechar**, `Esc` e clique no fundo, sem
+  ação de salvar.
+
+#### Fluxos
+
+- **RF022-FL001** - Ajustar o tamanho: ao escolher um nível, a interface é
+  redimensionada imediatamente e a escolha é persistida, sem recarregar a
+  página.
+- **RF022-FL002** - Reabrir o aplicativo: a escala salva é aplicada antes do fim
+  do splash, sem piscar no tamanho padrão.
+- **RF022-FL003** - Restaurar: **Restaurar padrão** volta para **100%** e grava
+  a preferência.
+- **RF022-FL004** - Fechar: **Fechar**, `Esc` ou clique no fundo fecha a modal
+  mantendo o nível escolhido.
+
+#### Regras de Negócio
+
+- **RF022-RN001** - Escala global: o ajuste usa o zoom do WebView e afeta a
+  interface inteira — textos, controles, barras e conteúdo.
+- **RF022-RN002** - Lista fechada: somente os fatores 0.9, 1.0, 1.1, 1.25 e 1.4
+  são aceitos; valor ausente ou inválido cai em 1.0.
+- **RF022-RN003** - Persistência local: a preferência fica em `localStorage` na
+  chave `talecraft.escalaLeitura`, sem banco de dados e sem comando Rust novo.
+- **RF022-RN004** - Documentos: as janelas de exportação da ficha e do documento
+  do mundo não recebem a escala, para preservar o PDF.
+- **RF022-RN005** - Sem rascunho: a modal aplica e grava a escolha na hora; não
+  participa da guarda de alterações pendentes do RF020.
+- **RF022-RN006** - Acessibilidade: o grupo de opções tem rótulo acessível, o
+  botão informa que abre um diálogo e a modal devolve o foco ao botão ao fechar.
+- **RF022-RN007** - Sem regressão: a topbar continua funcional nos três temas e
+  nos níveis menores e maiores.
+
+#### Critérios de Aceite
+
+- **RF022-CA001** - Acesso: **Configurações** aparece em Meus Livros, Personagens,
+  Worldbuilding, Temas e em todas as seções do livro.
+- **RF022-CA002** - Modal: abrir **Configurações** mostra os cinco níveis, com
+  **Padrão** selecionado por padrão.
+- **RF022-CA003** - Aplicação imediata: escolher **Muito grande** altera o zoom
+  da interface sem recarregar.
+- **RF022-CA004** - Persistência: fechar e reabrir o aplicativo mantém a escala
+  escolhida.
+- **RF022-CA005** - Restaurar: **Restaurar padrão** volta a interface para 100%.
+- **RF022-CA006** - Fechamento: **Fechar**, `Esc` e clique no fundo fecham a
+  modal; a escala escolhida permanece.
+- **RF022-CA007** - Documentos: a ficha e o documento do mundo mantêm o tamanho
+  normal de impressão.
+- **RF022-CA008** - Sem aviso indevido: abrir e fechar **Configurações** com uma
+  página suja não dispara a modal do RF020.
+- **RF022-CA009** - Testes automatizados: a verificação cobre topbar, níveis,
+  aplicação, persistência, restauração, fechamento e documentos.
+
 ## Arquitetura
 
 O TaleCraft será construído para Desktop, usando a linguagem Rust com o Framework Tauri 2.0. Para o front-end, será utilizado o React, com JavaScript e Vite. Para o banco de dados, será utilizado o banco SQLite. 
