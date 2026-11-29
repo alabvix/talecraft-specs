@@ -28,6 +28,16 @@
 > passou a dependência direta. `verificar-rf023` **15/15** e change arquivado em
 > `2026-11-29-rf023-tabulacao-e-marcadores`.
 >
+> **Fechamento (29/11/2026 — menu lateral retrátil):** o RF024 adiciona
+> **Recolher/Expandir menu** no topo do menu lateral da tela inicial e do livro.
+> Recolhido, o menu vira uma faixa de 72 px só com ícones, com tooltips e
+> `aria-label`; a marca e a faixa do livro mostram apenas o símbolo. O estado é
+> compartilhado entre as cascas e persiste em `localStorage`
+> (`talecraft.menuRetraido`), sem entrar na guarda do RF020. `verificar-rf024`
+> **10/10**; regressão `verificar-rf002` 20/20, `verificar-rf011` 43/43 e
+> `verificar-rf020` 26/26. Change arquivado em
+> `2026-11-29-rf024-menu-lateral-retratil`.
+>
 > **Fechamento (28/11/2026 — Configurações e escala de leitura):** o RF022
 > adiciona **Configurações** na topbar, com cinco níveis de escala (90% a 140%)
 > aplicados pelo zoom do WebView, persistidos em `localStorage` e restauráveis.
@@ -311,6 +321,7 @@ talecraft/
 │   ├── verificar-rf021.mjs    criação de personagem/mundo no livro e overlay (13/13)
 │   ├── verificar-rf022.mjs    Configurações e escala de leitura (11/11)
 │   ├── verificar-rf023.mjs    escrita do capítulo: editor, autosave e foco (15/15)
+│   ├── verificar-rf024.mjs    menu lateral retrátil: raiz, livro e persistência (10/10)
 │   └── verificar-janela-maximizada.mjs  janela maximizada com barra (3/3)
 ├── index.html                 HTML do Vite (monta o React)
 ├── vite.config.js             configuração do Vite (porta 1420)
@@ -1838,8 +1849,9 @@ usuário, renderizada no servidor com `<html th:attr="data-theme=${prefs.tema}">
   (RF006); `world-library` e `world-sheet-export` (RF007); `world-entries`
   (RF008); `factions` (RF009); `book-library` (RF010/RF011); `book-workspace`
   (RF011-RF019); `unsaved-changes` (RF020); `in-book-creation` (RF021);
-  `settings` (RF022); `chapter-writing` (RF023). São **22** capabilities.
-  `openspec validate --all` → 22 passed, 0 failed.
+  `settings` (RF022); `chapter-writing` (RF023); `collapsible-sidebar` (RF024).
+  São **23** capabilities.
+  `openspec validate --all` → 23 passed, 0 failed.
 - **Comandos:** `npm run tauri dev` (executa), `npm run tauri build`
   (compila → `src-tauri/target/release/talecraft.exe` + MSI/NSIS),
   `npm run verificar:rust` (fmt + Clippy `-D warnings` + 188 testes) e
@@ -1855,15 +1867,16 @@ usuário, renderizada no servidor com `<html th:attr="data-theme=${prefs.tema}">
   `montar_documento_mundo` (Documento do Mundo completo), além de
   `salvar_texto_capitulo` (RF023). Todos no `invoke_handler`.
 - **Estado em 29/11/2026:** banco na **v26**, RF020, filtro de Personagens por
-  livro, criação de personagem/mundo no livro, Configurações e Escrita de
-  capítulos implementados, **188 testes Rust**, `verificar-rf004` **26/26**,
-  `verificar-rf011` **43/43**, `verificar-rf015` **31/31**, `verificar-rf020`
-  **26/26**, `verificar-rf021` **13/13**, `verificar-rf022` **11/11**,
-  `verificar-rf023` **15/15**, `openspec validate --all` **22/22**. Nenhum
+  livro, criação de personagem/mundo no livro, Configurações, Escrita de
+  capítulos e menu lateral retrátil implementados, **188 testes Rust**,
+  `verificar-rf004` **26/26**, `verificar-rf011` **43/43**, `verificar-rf015`
+  **31/31**, `verificar-rf020` **26/26**, `verificar-rf021` **13/13**,
+  `verificar-rf022` **11/11**, `verificar-rf023` **15/15**,
+  `verificar-rf024` **10/10**, `openspec validate --all` **23/23**. Nenhum
   change ativo.
-- **Pendências conhecidas do app:** RF001–RF023 concluídos, validados e
-  **ARQUIVADOS**. O documento hoje define RF001–RF023; os próximos requisitos
-  (RF024+) ainda precisam ser escritos antes de virarem change.
+- **Pendências conhecidas do app:** RF001–RF024 concluídos, validados e
+  **ARQUIVADOS**. O documento hoje define RF001–RF024; os próximos requisitos
+  (RF025+) ainda precisam ser escritos antes de virarem change.
 
 ### Protótipo (referência visual — HTML + CSS)
 

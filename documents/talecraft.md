@@ -3040,6 +3040,60 @@ foco que ocupa a janela.
   formatação, autosave, contador, maximizar/Esc, RF020, reabertura, **Salvar** e
   a migração v26.
 
+### RF024 - Menu lateral retrátil
+
+Este requisito torna o menu lateral recolhível na tela inicial e no modo livro.
+Recolhido, o menu vira uma faixa estreita de ícones; o conteúdo principal ganha
+a área liberada. O estado é compartilhado entre as duas cascas e persiste entre
+execuções.
+
+- **Data de criacao:** 29/11/2026
+
+#### Telas
+
+- **RF024-TL001** - Botão **Recolher menu** no topo do menu lateral da tela
+  inicial, com ícone de painel e seta, `aria-label`, `aria-expanded` e `title`;
+  recolhido, o mesmo botão passa a **Expandir menu**.
+- **RF024-TL002** - O mesmo botão no menu lateral do livro, com o estado
+  compartilhado com a tela inicial.
+- **RF024-TL003** - Modo recolhido: menu em faixa de 72 px só com os ícones dos
+  itens; os rótulos de grupo viram divisórias; a marca TaleCraft e a faixa do
+  livro mostram apenas o símbolo; cada item mantém **title** e `aria-label`.
+
+#### Fluxos
+
+- **RF024-FL001** - Alternar: o clique no botão recolhe ou expande o menu na
+  hora, sem recarregar a página e sem perder a seção atual.
+- **RF024-FL002** - Reabrir ou trocar de casca: a preferência é aplicada ao
+  iniciar o aplicativo, ao abrir um livro e ao voltar ao Início.
+
+#### Regras de Negócio
+
+- **RF024-RN001** - Estado global: o mesmo estado vale para a casca raiz e para a
+  casca do livro; recolher em uma reflete na outra.
+- **RF024-RN002** - Larguras: expandido, o menu usa a largura atual (236 px);
+  recolhido, 72 px, e a área principal ocupa o espaço restante.
+- **RF024-RN003** - Acessibilidade: o botão informa a ação e o estado por
+  `aria-label`/`aria-expanded`; os itens recolhidos continuam identificáveis por
+  `aria-label` e tooltip.
+- **RF024-RN004** - Sem rascunho: alternar o menu é estado de interface e não
+  participa da guarda de alterações pendentes do RF020.
+- **RF024-RN005** - Sem migração: a preferência fica em `localStorage`, sem banco
+  e sem comando Rust novo.
+
+#### Critérios de Aceite
+
+- **RF024-CA001** - Recolher: o menu da tela inicial vira uma faixa de ícones e
+  o conteúdo principal se expande.
+- **RF024-CA002** - Persistência: fechar e reabrir o aplicativo mantém o menu
+  recolhido, e a escolha acompanha a abertura de um livro.
+- **RF024-CA003** - Livro: o menu do livro recolhe e expande com o mesmo
+  comportamento e o mesmo estado da tela inicial.
+- **RF024-CA004** - Sem aviso indevido: alternar o menu com uma página suja não
+  dispara a modal do RF020.
+- **RF024-CA005** - Testes automatizados: a verificação cobre recolher,
+  expandir, persistência, modo livro, estado compartilhado e a guarda.
+
 ## Arquitetura
 
 O TaleCraft será construído para Desktop, usando a linguagem Rust com o Framework Tauri 2.0. Para o front-end, será utilizado o React, com JavaScript e Vite. Para o banco de dados, será utilizado o banco SQLite. 
