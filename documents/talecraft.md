@@ -2969,7 +2969,10 @@ foco que ocupa a janela.
   sublinhado, parágrafo, título 1, título 2, lista com marcadores, lista
   numerada, citação, alinhamento esquerdo/central/direito/justificado,
   desfazer, refazer e limpar formatação; contador de palavras e caracteres; e
-  estado **Salvando… / Salvo / Falha ao salvar**.
+  estado **Salvando… / Salvo / Falha ao salvar**. A tecla `Tab` insere
+  tabulação no início do parágrafo (e entra um nível nas listas), `Shift+Tab`
+  sai do nível ou remove a tabulação, e as listas mostram os marcadores
+  (disco/círculo/quadrado e decimal/alfa).
 - **RF023-TL003** - Botão **Maximizar** que expande a aba em uma camada de foco
   cobrindo a janela, com **Sair da tela cheia** e saída por `Esc`.
 
@@ -3013,6 +3016,10 @@ foco que ocupa a janela.
   uma janela separada; `Esc` sai.
 - **RF023-RN010** - Carregamento sob demanda: o editor rico só é carregado quando
   a aba **Escrita** é aberta, sem pesar a abertura do aplicativo nem o quadro.
+- **RF023-RN011** - Tabulação e listas: fora de listas, `Tab` insere quatro
+  espaços não separáveis (tabulação visual) e `Shift+Tab` remove a tabulação
+  anterior; dentro de listas, entra e sai um nível. Os marcadores das listas são
+  exibidos no editor (disco, círculo, quadrado, decimal e alfa).
 
 #### Critérios de Aceite
 
