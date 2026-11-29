@@ -2951,6 +2951,88 @@ entre execuções e não interfere nos documentos exportados.
 - **RF022-CA009** - Testes automatizados: a verificação cobre topbar, níveis,
   aplicação, persistência, restauração, fechamento e documentos.
 
+### RF023 - Escrita de capítulos
+
+Este requisito acrescenta a aba **Escrita** ao painel do capítulo, com um editor
+de texto rico para o corpo do capítulo. O texto é gravado em HTML no próprio
+capítulo, com autosave, indicador de estado, contador de palavras e um modo de
+foco que ocupa a janela.
+
+- **Data de criacao:** 28/11/2026
+
+#### Telas
+
+- **RF023-TL001** - Aba **Escrita** no painel do capítulo, depois de
+  **Personagens do Capítulo**, mantendo o mesmo formulário e o **Salvar** do
+  cabeçalho ao alternar entre as abas.
+- **RF023-TL002** - Editor de texto rico com toolbar de negrito, itálico,
+  sublinhado, parágrafo, título 1, título 2, lista com marcadores, lista
+  numerada, citação, alinhamento esquerdo/central/direito/justificado,
+  desfazer, refazer e limpar formatação; contador de palavras e caracteres; e
+  estado **Salvando… / Salvo / Falha ao salvar**.
+- **RF023-TL003** - Botão **Maximizar** que expande a aba em uma camada de foco
+  cobrindo a janela, com **Sair da tela cheia** e saída por `Esc`.
+
+#### Fluxos
+
+- **RF023-FL001** - Escrever: cada alteração no editor atualiza o formulário do
+  capítulo e agenda o autosave; após a pausa, o texto é gravado e o estado
+  termina em **Salvo**.
+- **RF023-FL002** - Reabrir: ao fechar e reabrir o capítulo, o editor recupera o
+  HTML gravado com a mesma formatação e o mesmo alinhamento.
+- **RF023-FL003** - Maximizar: **Maximizar** abre a camada de foco; **Sair da
+  tela cheia** ou `Esc` restaura o painel mantendo texto, seleção e histórico.
+- **RF023-FL004** - Salvar pelo painel: o **Salvar** do cabeçalho grava o texto
+  pendente e os dados do capítulo, sem esperar o autosave.
+
+#### Regras de Negócio
+
+- **RF023-RN001** - Texto em HTML: o conteúdo é o HTML produzido pelo editor,
+  limitado ao esquema de nós e marcas permitido; não há `script`, `iframe` nem
+  atributos arbitrários.
+- **RF023-RN002** - Gravação separada: `salvar_capitulo` não altera o texto; o
+  comando dedicado `salvar_texto_capitulo` grava somente o texto e a data de
+  atualização. Um payload de planejamento sem o texto nunca apaga o que foi
+  escrito.
+- **RF023-RN003** - Autosave: a gravação ocorre cerca de 800 ms após a última
+  digitação; em falha, o texto continua no editor, o estado mostra **Falha ao
+  salvar** e a pendência permanece.
+- **RF023-RN004** - Sem corrida: o **Salvar** do painel cancela o timer, grava o
+  texto pendente e só então grava os metadados; respostas de gravações antigas
+  são descartadas.
+- **RF023-RN005** - Alterações pendentes: o texto participa da comparação e da
+  guarda do RF020; trocar de capítulo, sair da seção ou fechar a janela com texto
+  não salvo abre a modal **Continuar editando / Sair sem salvar**.
+- **RF023-RN006** - Formatação limitada: a colagem externa é filtrada pelo
+  esquema do editor; o painel não renderiza HTML perigoso.
+- **RF023-RN007** - Respostas fora de ordem: a gravação mais recente vence; o
+  estado do editor não volta para um texto antigo.
+- **RF023-RN008** - Migração v26: a coluna `capitulo.texto` é aditiva, com valor
+  padrão vazio; capítulos existentes são preservados.
+- **RF023-RN009** - Modo foco: **Maximizar** é uma expansão da própria aba, não
+  uma janela separada; `Esc` sai.
+- **RF023-RN010** - Carregamento sob demanda: o editor rico só é carregado quando
+  a aba **Escrita** é aberta, sem pesar a abertura do aplicativo nem o quadro.
+
+#### Critérios de Aceite
+
+- **RF023-CA001** - Aba: o painel do capítulo mostra **Dados do Capítulo**,
+  **Dados Complementares**, **Personagens do Capítulo** e **Escrita**, nesta
+  ordem.
+- **RF023-CA002** - Formatação: negrito, itálico, sublinhado, listas e
+  alinhamento são gravados no HTML do capítulo.
+- **RF023-CA003** - Persistência: reabrir o capítulo recupera texto e formatação.
+- **RF023-CA004** - Tela cheia: **Maximizar** ocupa a janela e `Esc` restaura.
+- **RF023-CA005** - Contador: palavras e caracteres acompanham o texto.
+- **RF023-CA006** - Guarda: texto pendente bloqueia a troca de capítulo com a
+  modal do RF020.
+- **RF023-CA007** - Salvar: o **Salvar** do painel também grava o texto.
+- **RF023-CA008** - Preservação: salvar os metadados do capítulo não apaga o
+  texto existente.
+- **RF023-CA009** - Testes automatizados: a verificação cobre aba, toolbar,
+  formatação, autosave, contador, maximizar/Esc, RF020, reabertura, **Salvar** e
+  a migração v26.
+
 ## Arquitetura
 
 O TaleCraft será construído para Desktop, usando a linguagem Rust com o Framework Tauri 2.0. Para o front-end, será utilizado o React, com JavaScript e Vite. Para o banco de dados, será utilizado o banco SQLite. 

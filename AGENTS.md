@@ -5,6 +5,16 @@
 > como `src/`, `src-tauri/`, `scripts/`, `package.json` e `docs/setup.md` citados
 > abaixo pertencem ao repositório do aplicativo, não a este.
 
+> **Fechamento (29/11/2026 — Escrita de capítulos):** o RF023 acrescenta a aba
+> **Escrita** ao painel do capítulo, com editor rico Tiptap (negrito, itálico,
+> sublinhado, títulos, listas, citação, alinhamento, desfazer/refazer), contador
+> de palavras/caracteres, autosave com debounce e **Maximizar** em camada de
+> foco. O texto fica em `capitulo.texto` (migração **v26**) e é gravado pelo
+> comando dedicado `salvar_texto_capitulo`; `salvar_capitulo` não toca no texto.
+> O texto participa da guarda do RF020. `verificar-rf023` **11/11**,
+> `verificar-rf015` **31/31**, `verificar-rf020` **26/26** e change arquivado em
+> `2026-11-29-rf023-escrita-capitulos`.
+>
 > **Fechamento (28/11/2026 — Configurações e escala de leitura):** o RF022
 > adiciona **Configurações** na topbar, com cinco níveis de escala (90% a 140%)
 > aplicados pelo zoom do WebView, persistidos em `localStorage` e restauráveis.
@@ -287,6 +297,7 @@ talecraft/
 │   ├── verificar-rf020.mjs    alterações pendentes: selo, navegação e modais (26/26)
 │   ├── verificar-rf021.mjs    criação de personagem/mundo no livro e overlay (13/13)
 │   ├── verificar-rf022.mjs    Configurações e escala de leitura (11/11)
+│   ├── verificar-rf023.mjs    escrita do capítulo: editor, autosave e foco (11/11)
 │   └── verificar-janela-maximizada.mjs  janela maximizada com barra (3/3)
 ├── index.html                 HTML do Vite (monta o React)
 ├── vite.config.js             configuração do Vite (porta 1420)
@@ -1814,31 +1825,32 @@ usuário, renderizada no servidor com `<html th:attr="data-theme=${prefs.tema}">
   (RF006); `world-library` e `world-sheet-export` (RF007); `world-entries`
   (RF008); `factions` (RF009); `book-library` (RF010/RF011); `book-workspace`
   (RF011-RF019); `unsaved-changes` (RF020); `in-book-creation` (RF021);
-  `settings` (RF022). São **21** capabilities.
-  `openspec validate --all` → 21 passed, 0 failed.
+  `settings` (RF022); `chapter-writing` (RF023). São **22** capabilities.
+  `openspec validate --all` → 22 passed, 0 failed.
 - **Comandos:** `npm run tauri dev` (executa), `npm run tauri build`
   (compila → `src-tauri/target/release/talecraft.exe` + MSI/NSIS),
-  `npm run verificar:rust` (fmt + Clippy `-D warnings` + 186 testes) e
+  `npm run verificar:rust` (fmt + Clippy `-D warnings` + 188 testes) e
   `cargo test --manifest-path src-tauri/Cargo.toml --lib` (testes isolados).
 - **Guia de ambiente** em `documents/setup.md`.
-- **Comandos Rust (70 no total):** `mensagem_inicial` (RF001),
+- **Comandos Rust (71 no total):** `mensagem_inicial` (RF001),
   `estado_inicial`/`verificar_banco` (RF002/RF003), os comandos de personagens
   e relações + `arvore_familiar` (RF004/RF005), os de ficha/PDF (RF006), os de
   mundos (RF007), os de entradas (RF008), os de facções (RF009), os de livros
   (RF011), os sete de personagens do livro (RF014), os seis de capítulos
   (RF015), `dados_graficos_livro` (RF016), os seis de worldbuilding do livro
   (RF017), os três de localidades (RF018), os cinco de mapas do mundo (RF019) e
-  `montar_documento_mundo` (Documento do Mundo completo). Todos no
-  `invoke_handler`.
-- **Estado em 28/11/2026:** banco na **v25**, RF020, filtro de Personagens por
-  livro, criação de personagem/mundo no livro e Configurações implementados,
-  **186 testes Rust**, `verificar-rf004` **26/26**, `verificar-rf011`
-  **43/43**, `verificar-rf020` **26/26**, `verificar-rf021` **13/13**,
-  `verificar-rf022` **11/11**, `openspec validate --all` **21/21**. Nenhum
+  `montar_documento_mundo` (Documento do Mundo completo), além de
+  `salvar_texto_capitulo` (RF023). Todos no `invoke_handler`.
+- **Estado em 29/11/2026:** banco na **v26**, RF020, filtro de Personagens por
+  livro, criação de personagem/mundo no livro, Configurações e Escrita de
+  capítulos implementados, **188 testes Rust**, `verificar-rf004` **26/26**,
+  `verificar-rf011` **43/43**, `verificar-rf015` **31/31**, `verificar-rf020`
+  **26/26**, `verificar-rf021` **13/13**, `verificar-rf022` **11/11**,
+  `verificar-rf023` **11/11**, `openspec validate --all` **22/22**. Nenhum
   change ativo.
-- **Pendências conhecidas do app:** RF001–RF022 concluídos, validados e
-  **ARQUIVADOS**. O documento hoje define RF001–RF022; os próximos requisitos
-  (RF023+) ainda precisam ser escritos antes de virarem change.
+- **Pendências conhecidas do app:** RF001–RF023 concluídos, validados e
+  **ARQUIVADOS**. O documento hoje define RF001–RF023; os próximos requisitos
+  (RF024+) ainda precisam ser escritos antes de virarem change.
 
 ### Protótipo (referência visual — HTML + CSS)
 
