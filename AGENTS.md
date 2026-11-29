@@ -15,6 +15,12 @@
 > `verificar-rf015` **31/31**, `verificar-rf020` **26/26** e change arquivado em
 > `2026-11-29-rf023-escrita-capitulos`.
 >
+> **Ajuste (29/11/2026 — editor preenche a aba):** a página do editor passou a
+> preencher toda a largura da aba com altura estável e rolagem interna; em tela
+> cheia, ocupa a janela. Os alinhamentos esquerdo, centro, direito e justificado
+> usam quatro ícones SVG próprios. `verificar-rf023` **13/13** e change
+> arquivado em `2026-11-29-rf023-editor-preenche-aba`.
+>
 > **Fechamento (28/11/2026 — Configurações e escala de leitura):** o RF022
 > adiciona **Configurações** na topbar, com cinco níveis de escala (90% a 140%)
 > aplicados pelo zoom do WebView, persistidos em `localStorage` e restauráveis.
@@ -297,7 +303,7 @@ talecraft/
 │   ├── verificar-rf020.mjs    alterações pendentes: selo, navegação e modais (26/26)
 │   ├── verificar-rf021.mjs    criação de personagem/mundo no livro e overlay (13/13)
 │   ├── verificar-rf022.mjs    Configurações e escala de leitura (11/11)
-│   ├── verificar-rf023.mjs    escrita do capítulo: editor, autosave e foco (11/11)
+│   ├── verificar-rf023.mjs    escrita do capítulo: editor, autosave e foco (13/13)
 │   └── verificar-janela-maximizada.mjs  janela maximizada com barra (3/3)
 ├── index.html                 HTML do Vite (monta o React)
 ├── vite.config.js             configuração do Vite (porta 1420)
@@ -1846,7 +1852,7 @@ usuário, renderizada no servidor com `<html th:attr="data-theme=${prefs.tema}">
   capítulos implementados, **188 testes Rust**, `verificar-rf004` **26/26**,
   `verificar-rf011` **43/43**, `verificar-rf015` **31/31**, `verificar-rf020`
   **26/26**, `verificar-rf021` **13/13**, `verificar-rf022` **11/11**,
-  `verificar-rf023` **11/11**, `openspec validate --all` **22/22**. Nenhum
+  `verificar-rf023` **13/13**, `openspec validate --all` **22/22**. Nenhum
   change ativo.
 - **Pendências conhecidas do app:** RF001–RF023 concluídos, validados e
   **ARQUIVADOS**. O documento hoje define RF001–RF023; os próximos requisitos
