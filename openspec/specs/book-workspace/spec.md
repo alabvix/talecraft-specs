@@ -764,7 +764,7 @@ O campo **Cenário Worldbuilding** do capítulo SHALL exibir cada localidade pel
 - **THEN** a lista de cenários mostra o mesmo caminho selecionado (RF018-FL006, RF018-CA012)
 
 ### Requirement: Mapas no Worldbuilding do livro
-A seção **Worldbuilding** do livro SHALL ganhar a aba **Mapas** depois de **Localidades**, com o seletor dos mapas do mundo da aba e a visualização **somente leitura** — pan/zoom leve, sem toolbar, sem criar, editar ou posicionar —, SHALL desenhar os cômodos com o nome central e as portas nos mapas de **Prédio/Casa** e SHALL mostrar estado vazio quando o mundo não tiver mapas (RF019-TL008, RF019-TL012, RF019-FL010, RF019-RN013, RF019-CA016, RF019-CA028).
+A seção **Worldbuilding** do livro SHALL ganhar a aba **Mapas** depois de **Localidades**, com o seletor dos mapas do mundo da aba e a visualização **somente leitura** — pan/zoom leve, sem toolbar, sem criar, editar ou posicionar —, SHALL desenhar os cômodos com o nome central e as portas nos mapas de **Prédio/Casa**, SHALL desenhar o fundo estelar e os corpos celestes nos mapas de **Sistema Planetário** e SHALL mostrar estado vazio quando o mundo não tiver mapas (RF019-TL008, RF019-TL012, RF019-FL010, RF019-RN013, RF019-CA016, RF019-CA028, RF025-TL008, RF025-RN011, RF025-CA008).
 
 #### Scenario: Aba Mapas no livro
 - **GIVEN** o mundo da aba tem dois mapas
@@ -780,6 +780,11 @@ A seção **Worldbuilding** do livro SHALL ganhar a aba **Mapas** depois de **Lo
 - **GIVEN** o mapa de **Prédio/Casa** tem cômodos e portas
 - **WHEN** ele é escolhido na aba **Mapas** do livro
 - **THEN** os retângulos com nome e as portas são desenhados, sem toolbar (RF019-TL012, RF019-RN013, RF019-CA028)
+
+#### Scenario: Sistema Planetário no livro
+- **GIVEN** o mundo tem um mapa de **Sistema Planetário** com corpos celestes
+- **WHEN** ele é escolhido na aba **Mapas** do livro
+- **THEN** o fundo estelar, as órbitas e os desenhos dos corpos aparecem, sem toolbar (RF025-TL008, RF025-RN011, RF025-CA008)
 
 #### Scenario: Mundo sem mapas
 - **GIVEN** o mundo da aba não tem mapas

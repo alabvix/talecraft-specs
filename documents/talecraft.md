@@ -2451,6 +2451,14 @@ na seção **Worldbuilding** do livro e entram no **Documento do Mundo** em PDF.
   vértices dela na direção perpendicular; arrastar um nó move só aquele vértice;
   arrastar o interior move a forma inteira. As alterações ficam em memória até o
   **Salvar** e entram no histórico uma vez por arraste.
+- **RF019-TL014** - Descrição da Localidade no editor: abaixo do painel de
+  **Propriedades**, em todas as escalas, um quadro **Descrição** somente leitura
+  ocupa a área vertical restante. Sem texto, mostra **`[descrição]`**; com texto
+  grande, rola dentro do quadro. Sem Localidade selecionada, ou com uma forma,
+  porta ou ligação selecionada, mostra **`[descrição]`**.
+- **RF019-TL015** - Salvamento automático: com o editor aberto e alterações
+  pendentes, o mapa é gravado automaticamente **a cada 10 segundos**. O
+  **Salvar** manual continua disponível.
 
 #### Fluxos
 
@@ -2557,7 +2565,8 @@ na seção **Worldbuilding** do livro e entram no **Documento do Mundo** em PDF.
   nessas três escalas. O **Polígono** continua disponível para sombrear áreas
   em **Cidade** e **Bairro**; em **Prédio/Casa**, os cômodos e as portas
   substituem o **Polígono** e a **Ligação**. **Mundo** e **Região** mantêm os
-  cinco fundos.
+  cinco fundos; **Sistema Planetário** tem os fundos próprios **Negro** e
+  **Branco** (RF025).
 - **RF019-RN019** - Tipos por escala: **Mundo** aceita tipos macro/geográficos e
   assentamentos (Bosque, Capital, Caverna, Cidade, Colina, Estado, Floresta,
   Fortaleza, Lago, Mar, Montanha, País, Pântano, Planalto, Prisão, Ravina,
@@ -2597,6 +2606,14 @@ na seção **Worldbuilding** do livro e entram no **Documento do Mundo** em PDF.
   outro mapa. O editor remove as bloqueadas da lista e o domínio recusa a nova
   inclusão com `LocalidadeEmOutroMapa`. Localidades que já estavam no mapa
   continuam editáveis, mesmo que sejam duplicatas legadas.
+- **RF019-RN025** - Descrição somente leitura: o painel lê
+  `localidade.descricao` sem alterar o cadastro. O quadro fica sempre abaixo de
+  **Propriedades**, ocupa o espaço restante, usa quebra de linha e rolagem, e
+  mostra **`[descrição]`** quando não há texto ou Localidade selecionada.
+- **RF019-RN026** - Auto-save: o intervalo é de **10 segundos**; só grava quando
+  há pendência, não roda em paralelo com o **Salvar** manual, usa o documento
+  mais recente e não exibe o aviso “Mapa salvo.” nem recarrega a lista a cada
+  ciclo. Falha mantém a pendência e tenta de novo; sair do editor limpa o timer.
 
 #### Critérios de Aceite
 
@@ -2686,6 +2703,12 @@ na seção **Worldbuilding** do livro e entram no **Documento do Mundo** em PDF.
   recusa a nova associação. Uma localidade usada em **Região** continua
   disponível num mapa de **Mundo** (e vice-versa), mas não num mapa de
   **Cidade**. As localidades do mapa atual continuam disponíveis nele.
+- **RF019-CA031** - Descrição: clicar numa Localidade mostra a sua Descrição
+  abaixo de **Propriedades**; um cômodo com texto mostra o texto, uma Localidade
+  sem texto mostra **`[descrição]`** e o quadro rola quando o texto é grande.
+- **RF019-CA032** - Auto-save: alterar um mapa e esperar 10 segundos grava a
+  alteração sem clicar em **Salvar**; o selo de alterações pendentes desaparece
+  e o **Salvar** manual continua funcionando.
 
 ### RF020 - Alterações pendentes
 
@@ -3093,6 +3116,199 @@ execuções.
   dispara a modal do RF020.
 - **RF024-CA005** - Testes automatizados: a verificação cobre recolher,
   expandir, persistência, modo livro, estado compartilhado e a guarda.
+
+### RF025 - Worldbuilding - Sistema Planetário
+
+Este requisito acrescenta ao Mundo um mapa de **Sistema Planetário**: uma nova
+escala dos Mapas do Mundo com fundo estelar **Negro** (padrão) ou **Branco**,
+órbitas concêntricas e dez tipos de corpo celeste desenhados e redimensionáveis.
+Os corpos são gravados como Localidades do mundo — aparecem na árvore —, mas os
+seus tipos ficam fora do seletor comum do RF018 e só são oferecidos pela paleta
+deste mapa.
+
+- **Data de criacao:** 02/12/2026
+
+#### Telas
+
+- **RF025-TL001** - Nova escala **Sistema Planetário** na modal de mapa, com o
+  campo **Fundo** reduzido a **Negro** e **Branco**; a aba **Mapas** ganha o
+  card da escala e o editor abre em largura total.
+- **RF025-TL002** - Fundo estelar com campo de estrelas e **círculos
+  concêntricos** de órbitas; o centro das órbitas acompanha a primeira
+  **Estrela** do mapa (ou o centro do plano quando ainda não existe estrela). O
+  fundo **Negro** é o padrão, com estrelas claras e órbitas em
+  verde-limão/branco; o fundo **Branco** usa a mesma composição em papel claro,
+  com estrelas, órbitas, nomes e alças em contraste escuro.
+- **RF025-TL003** - Paleta com os dez tipos: **Estrela**, **Planeta Habitável**,
+  **Planeta Inóspito**, **Lua**, **Asteroide**, **Agrupamento de Asteroides**,
+  **Estação Espacial**, **Anomalia Cósmica**, **Buraco Negro** e **Nuvem de
+  Poeira**. Cada tipo tem **quatro variantes fixas** de desenho.
+- **RF025-TL004** - Clique na paleta abre a modal com Nome, **Tipo já definido
+  pelo desenho clicado**, **Variante** e **Tamanho** preenchidos; o corpo nasce
+  no centro da visão. Duplo clique no corpo abre a edição com o mesmo tipo;
+  o painel de propriedades também permite alterar o Tamanho.
+- **RF025-TL005** - Cada corpo é desenhado em SVG próprio, com o nome completo
+  abaixo — quebrando em linhas e reduzindo a fonte quando necessário, sem
+  reticências —, seleção por contorno tracejado e quatro alças de canto para
+  redimensionar.
+- **RF025-TL009** - A modal de Localidade do corpo celeste **não exibe seleção
+  de Tipo**: ele já vem definido pelo desenho clicado na paleta ou pelo corpo
+  existente, e a modal mostra apenas a **grade visual com as quatro imagens de
+  variante** do tipo. A variante atual fica destacada e a escolha é feita
+  clicando na imagem. Ao abrir pela paleta ou por um corpo do mapa, o tipo e a
+  variante correspondentes já aparecem aplicados.
+- **RF025-TL010** - No mapa de **Sistema Planetário**, a modal de mapa tem o
+  campo **Sistema Estelar** (nome do novo sistema ou leitura do sistema
+  existente). O sistema nasce como filho do mundo na árvore; os corpos criados
+  no mapa ficam dentro dele. Um mundo pode ter vários sistemas estelares,
+  inclusive por mapas diferentes.
+- **RF025-TL011** - Título da modal de Localidade com o tipo: **Nova Lua**,
+  **Editar Lua**, **Editar Planeta Habitável**, **Editar Sistema Estelar** e,
+  nas Localidades comuns, **Nova Cidade**/ **Editar Cidade** conforme o tipo
+  escolhido. Em **Não definido**, volta para **Localidade**.
+- **RF025-TL013** - Seletor **Fundo** no cabeçalho do editor e na modal, com
+  **Negro** (espaço escuro, padrão) e **Branco** (papel claro); a troca é
+  imediata, entra no desfazer/refazer e no auto-save.
+- **RF025-TL006** - O mapa continua com as ferramentas dos demais mapas —
+  **Selecionar/Mover**, **Polígono**, **Ligação**, **Apagar**,
+  **Desfazer**/**Refazer**, zoom, pan e **Salvar**.
+- **RF025-TL007** - A aba **Localidades** do Mundo e a seção Worldbuilding do
+  livro mostram os corpos com o desenho do tipo.
+- **RF025-TL008** - A aba **Mapas** do livro e a seção **Mapas** do PDF do Mundo
+  renderizam o Sistema Planetário somente leitura.
+
+#### Fluxos
+
+- **RF025-FL001** - Criar corpo: em mundo salvo, o escritor abre um mapa de
+  Sistema Planetário, clica num desenho da paleta, informa
+  Nome/Tipo/Variante/Tamanho e salva; o corpo entra no centro da visão e na
+  árvore do mundo.
+- **RF025-FL002** - Posicionar e redimensionar: arrastar o corpo move o
+  desenho; arrastar uma alça de canto altera o tamanho mantendo o quadrado; o
+  campo Tamanho faz o mesmo pelo painel.
+- **RF025-FL003** - Editar: duplo clique ou **Abrir localidade** edita Nome,
+  Tipo, Variante, Tamanho e os demais campos da Localidade.
+- **RF025-FL004** - Salvar: o documento inteiro (metadados, corpos, tamanhos,
+  formas e ligações) é gravado numa transação.
+- **RF025-FL005** - Consultar: a árvore do Mundo, a aba Mapas do livro e o PDF
+  do Mundo reutilizam o mesmo desenho, sem ferramentas de edição.
+
+#### Regras de Negócio
+
+- **RF025-RN001** - Escala fechada: **Sistema Planetário** entra na lista de
+  escalas do RF019, sem alterar as cinco existentes.
+- **RF025-RN002** - Tipos internos: os dez tipos são gravados em `localidade` e
+  aparecem na árvore, mas **não** entram no seletor comum do RF018.
+- **RF025-RN003** - Lista fechada: o mapa aceita somente os dez tipos internos;
+  tipo público é recusado com `LocalidadeForaDaEscala`, e tipo interno é recusado
+  nas demais escalas.
+- **RF025-RN004** - Fundo próprio: o Sistema Planetário aceita apenas **negro**
+  (padrão) e **branco**; as outras escalas mantêm os cinco fundos e recusam os
+  dois valores do sistema. O domínio valida o fundo pelo tipo da escala.
+- **RF025-RN005** - Desenho próprio: cada um dos dez tipos tem **quatro
+  variantes fixas** de desenho SVG, reutilizadas no mapa, na paleta, na árvore e
+  no PDF.
+- **RF025-RN006** - Tamanho: o corpo é quadrado, entre **40** e **400**
+  unidades, inteiro dentro do plano de 1000 × 700; o redimensionamento é
+  proporcional.
+- **RF025-RN007** - Persistência: posição e tamanho ficam em
+  `mapa_localidade`; a variante fica em `localidade.variante`. A migração
+  **v27** recria `localidade` e `mapa` para ampliar os `CHECK`s, a **v28**
+  acrescenta a coluna `variante`, a **v29** acrescenta o tipo **Sistema
+  Estelar**, cria os sistemas dos mapas legados e reparenta os corpos, e a
+  **v30** amplia o `CHECK` de fundo e normaliza o Sistema Planetário para
+  **negro**, preservando ids, raiz, hierarquia, mapas e âncoras.
+- **RF025-RN008** - Sem tabela nem comando novo: reutiliza `salvar_mapa`,
+  `obter_mapa` e `salvar_entrada_mundo`.
+- **RF025-RN009** - Exclusividade: um corpo pertence a um único mapa de Sistema
+  Planetário, como as demais escalas; só Mundo e Região compartilham localidades.
+- **RF025-RN010** - Ferramentas: as formas e ligações do RF019 continuam
+  disponíveis no Sistema Planetário.
+- **RF025-RN011** - Árvore e livro: os corpos internos aparecem na árvore do
+  Mundo e na leitura do livro, sem ações de edição nesta última.
+- **RF025-RN012** - Sem regressão: as cinco escalas, os fundos, as plantas e os
+  fluxos do RF019 continuam funcionando.
+- **RF025-RN013** - Nome completo: o nome da localidade no mapa nunca é cortado
+  com reticências; ele quebra em linhas e a fonte diminui quando o texto não
+  cabe, mantendo todas as palavras.
+- **RF025-RN014** - Variantes fixas: cada tipo de corpo celeste oferece
+  exatamente quatro variantes (por exemplo, planeta com anéis, cores diferentes,
+  estrela azul ou anã branca); a variante escolhida é validada no domínio e
+  persiste na Localidade.
+- **RF025-RN015** - Troca de tipo: ao mudar o Tipo do corpo, as variantes são
+  recalculadas; se a escolha anterior não existir no novo tipo, a primeira
+  variante é selecionada.
+- **RF025-RN016** - Tipo fixo e variante visual: no corpo celeste, o Tipo é
+  definido fora da modal (paleta ou corpo existente) e não é um controle de
+  seleção; a modal exibe apenas as quatro imagens de variante. A variante
+  escolhida fica destacada visual e acessivelmente. Localidades comuns
+  continuam usando o listbox de 49 tipos.
+- **RF025-RN017** - Hierarquia do Sistema Estelar: cada mapa de Sistema
+  Planetário aponta para uma Localidade interna do tipo **Sistema Estelar**,
+  filha da raiz do mundo. Os corpos celestes do mapa são filhos desse sistema.
+  Um mundo pode ter vários sistemas e cada um pode ter o seu mapa. Mapas legados
+  sem sistema recebem um nó na migração v29. O sistema não aparece como marcador
+  na paleta do mapa e não pode ser posicionado.
+- **RF025-RN018** - Inserção imediata: ao salvar a modal, o corpo e a variante
+  entram no documento do mapa com os dados recém-salvos, antes de qualquer
+  recarga da árvore. O **Salvar** do mapa usa o documento mais recente, então um
+  corpo recém-adicionado nunca é perdido por uma corrida com a recarga.
+- **RF025-RN020** - Fundo persistido: a escolha **Negro**/**Branco** fica em
+  `mapa.fundo`, participa do desfazer/refazer e do auto-save e vale para o
+  editor, o livro e o PDF. A migração **v30** amplia o `CHECK` de `mapa` para os
+  sete valores e normaliza mapas de Sistema Planetário anteriores para `negro`,
+  preservando a aparência existente.
+
+#### Critérios de Aceite
+
+- **RF025-CA001** - Escala: a modal de mapa oferece **Sistema Planetário** com o
+  Fundo **Negro**/**Branco**, e o editor mostra o mesmo seletor no cabeçalho.
+- **RF025-CA002** - Fundo: o canvas do Sistema Planetário é escuro por padrão e
+  desenha as órbitas concêntricas centralizadas na Estrela; escolher **Branco**
+  troca para o fundo claro com órbitas, nomes e alças legíveis.
+- **RF025-CA003** - Paleta: os dez tipos aparecem com desenhos distintos.
+- **RF025-CA004** - Criação: a paleta cria o corpo com o tipo e o tamanho
+  iniciais e o corpo aparece no mapa.
+- **RF025-CA005** - Redimensionamento: a alça de canto e o campo Tamanho alteram
+  o desenho proporcionalmente e o valor persiste.
+- **RF025-CA006** - Edição: duplo clique abre a modal do corpo com Nome, Tipo,
+  Variante e Tamanho.
+- **RF025-CA007** - Árvore: os corpos criados aparecem na aba Localidades com o
+  desenho da variante escolhida.
+- **RF025-CA008** - Livro e PDF: o Sistema Planetário aparece na aba Mapas do
+  livro e no Documento do Mundo com os desenhos.
+- **RF025-CA009** - Validações: tipo fora da escala, tamanho não quadrado,
+  tamanho fora dos limites e variante fora do tipo são recusados sem gravar.
+- **RF025-CA010** - Migração: as v27, v28, v29 e v30 preservam localidades,
+  hierarquia, mapas, âncoras e filhos; os corpos existentes recebem a primeira
+  variante, os mapas legados ganham o nó de sistema com os corpos reparentados e
+  os mapas de Sistema Planetário anteriores passam para o fundo **Negro**.
+- **RF025-CA011** - Regressão: RF019 e os verificadores afetados continuam
+  passando.
+- **RF025-CA012** - Nome completo: um nome grande aparece inteiro no mapa, em
+  mais de uma linha se preciso, com fonte reduzida e sem reticências.
+- **RF025-CA013** - Variantes: cada tipo oferece quatro desenhos fixos em uma
+  grade de imagens clicáveis; trocar a variante atualiza mapa, árvore e PDF e
+  persiste após reabrir.
+- **RF025-CA014** - Troca de tipo: mudar o tipo de um corpo oferece as quatro
+  variantes do novo tipo, sem manter uma variante inválida.
+- **RF025-CA015** - Variante visual: a modal do corpo celeste abre com o Tipo
+  já definido e exibe somente as quatro imagens de variante, com a atual
+  destacada; o Tipo não aparece como grade nem listbox de seleção.
+- **RF025-CA016** - Sistema Estelar na árvore: o mapa de Sistema Planetário
+  cria um nó **Sistema Estelar** filho do mundo, os corpos ficam filhos dele e
+  um mundo pode ter vários sistemas. Mapas legados ganham o nó na migração v29.
+- **RF025-CA017** - Salvar corpo: selecionar a variante não abre o diálogo de
+  alterações pendentes; ao salvar a modal e o mapa em seguida, o corpo com a
+  variante escolhida está no mapa gravado.
+- **RF025-CA018** - Título da modal: abrir a paleta em **Lua** mostra **Nova
+  Lua**; editar um corpo existente mostra **Editar Lua** ou **Editar Planeta
+  Habitável**; o tipo aparece no título.
+- **RF025-CA019** - Fundo branco: trocar para **Branco** no cabeçalho do editor
+  pinta o plano de `#ffffff`, mantém as órbitas e os desenhos visíveis e usa
+  nomes escuros; salvar, reabrir e abrir o livro/PDF preservam o fundo. Mapas
+  de Sistema Planetário anteriores abrem em **Negro**, e as outras escalas
+  continuam com os cinco fundos.
 
 ## Arquitetura
 

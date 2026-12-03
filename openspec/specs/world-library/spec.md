@@ -398,7 +398,7 @@ A tela principal de Mundos SHALL exibir, em cada card, a quantidade e os título
 - **THEN** a tabela tem a coluna **Livros** com os títulos de cada mundo ou **Nenhum livro** (RF017-TL011, RF017-CA022)
 
 ### Requirement: Mapas do Mundo
-O detalhe do Mundo SHALL exibir, depois de **Localidades**, a aba **Mapas** com a lista de mapas em cards — Nome, escala, âncora, quantidade de localidades e **Abrir** — e o botão **Novo mapa**; a modal SHALL ter **Nome** obrigatório, **Tipo** em lista fechada (**Mundo**, **Região**, **Cidade**, **Bairro** e **Prédio/Casa**), **Âncora** opcional limitada às localidades do mesmo mundo e **Fundo** em lista fechada (**Papel**, **Grade**, **Hex**, **Blueprint** e **Topográfico**), e SHALL permitir editar os metadados e **Excluir mapa** com confirmação, sem apagar localidades (RF019-TL001, RF019-TL002, RF019-FL001, RF019-FL009, RF019-RN001 a RF019-RN004, RF019-RN010, RF019-CA001 a RF019-CA004, RF019-CA013).
+O detalhe do Mundo SHALL exibir, depois de **Localidades**, a aba **Mapas** com a lista de mapas em cards — Nome, escala, âncora, quantidade de localidades e **Abrir** — e o botão **Novo mapa**; a modal SHALL ter **Nome** obrigatório, **Tipo** em lista fechada (**Mundo**, **Sistema Planetário**, **Região**, **Cidade**, **Bairro** e **Prédio/Casa**), **Âncora** opcional limitada às localidades do mesmo mundo e **Fundo** em lista fechada — **Papel**, **Grade**, **Hex**, **Blueprint** e **Topográfico** nas escalas comuns e **Negro**/**Branco** no **Sistema Planetário** —, oculto em **Cidade**, **Bairro** e **Prédio/Casa**, e SHALL permitir editar os metadados e **Excluir mapa** com confirmação, sem apagar localidades (RF019-TL001, RF019-TL002, RF019-FL001, RF019-FL009, RF019-RN001 a RF019-RN004, RF019-RN010, RF019-CA001 a RF019-CA004, RF019-CA013, RF025-TL001, RF025-RN001, RF025-RN004, RF025-CA001).
 
 #### Scenario: Criar mapa
 - **GIVEN** o mundo está salvo e a aba **Mapas** está aberta
@@ -408,7 +408,7 @@ O detalhe do Mundo SHALL exibir, depois de **Localidades**, a aba **Mapas** com 
 #### Scenario: Escalas fechadas
 - **GIVEN** a modal de mapa está aberta
 - **WHEN** o escritor abre o campo **Tipo**
-- **THEN** vê exatamente **Mundo**, **Região**, **Cidade**, **Bairro** e **Prédio/Casa** (RF019-RN002, RF019-CA003)
+- **THEN** vê exatamente **Mundo**, **Sistema Planetário**, **Região**, **Cidade**, **Bairro** e **Prédio/Casa** (RF019-RN002, RF019-CA003, RF025-RN001, RF025-CA001)
 
 #### Scenario: Âncora de outro mundo
 - **GIVEN** existem dois mundos com localidades
@@ -419,6 +419,11 @@ O detalhe do Mundo SHALL exibir, depois de **Localidades**, a aba **Mapas** com 
 - **GIVEN** um mapa com marcadores e formas
 - **WHEN** o escritor confirma **Excluir mapa**
 - **THEN** o mapa e os seus elementos saem, e as localidades continuam na aba Localidades (RF019-RN010, RF019-CA013)
+
+#### Scenario: Fundo do Sistema Planetário
+- **GIVEN** a modal de mapa está aberta com o Tipo **Sistema Planetário**
+- **WHEN** o escritor abre o campo **Fundo**
+- **THEN** vê **Negro** e **Branco**, com **Negro** selecionado por padrão (RF025-TL001, RF025-RN004, RF025-CA001)
 
 ### Requirement: Editor de mapas do Mundo
 O editor SHALL oferecer toolbar (**Selecionar/Mover**, **Polígono**, **Ligação**, **Apagar**, **Desfazer**, **Refazer**, zoom), canvas de 1000 × 700 com pan/zoom e fundo do template, painel pesquisável das localidades do mundo para arrastar e **Nova localidade**, e painel de propriedades; em mapas de **Prédio/Casa**, **Polígono** e **Ligação** SHALL dar lugar a **Porta**; SHALL posicionar cada localidade uma única vez por mapa, desenhar polígonos com pelo menos 3 vértices e cor semântica, criar ligações com rótulo e estilo entre localidades do mapa, remover elementos sem tocar no cadastro e gravar tudo por **Salvar** explícito, com histórico de desfazer/refazer em memória (RF019-TL003 a RF019-TL007, RF019-TL012, RF019-FL002 a RF019-FL008, RF019-FL011, RF019-RN005 a RF019-RN009, RF019-RN012, RF019-RN020 a RF019-RN023, RF019-CA005 a RF019-CA015, RF019-CA026 a RF019-CA028).
@@ -495,7 +500,7 @@ Mapas de **Cidade** e **Bairro** SHALL desenhar uma planta funcional em SVG no p
 - **THEN** a mesma planta aparece na paleta de leitura ou de impressão (RF019-RN018, RF019-CA024)
 
 ### Requirement: Tipos de localidade por escala
-**Mundo** SHALL aceitar os tipos macro/geográficos e assentamentos do RF019-RN019; **Região** SHALL aceitar os 49 tipos, exceto **Cômodo**, **Quarto**, **Sala** e **Salão**; **Cidade**, **Bairro** e **Prédio/Casa** SHALL aceitar apenas as suas listas do RF019-RN019; todas as escalas SHALL filtrar o painel e o **Nova localidade**, `salvar_mapa` SHALL recusar com erro de domínio qualquer marcador fora da escala, inclusive **Não definido**, sem gravar o documento, e a localidade raiz do tipo **Mundo** SHALL ficar fora do painel de localidades dos mapas (RF019-TL011, RF019-RN002, RF019-RN019, RF019-CA025, RF019-CA029).
+**Mundo** SHALL aceitar os tipos macro/geográficos e assentamentos do RF019-RN019; **Região** SHALL aceitar os 49 tipos, exceto **Cômodo**, **Quarto**, **Sala** e **Salão**; **Cidade**, **Bairro** e **Prédio/Casa** SHALL aceitar apenas as suas listas do RF019-RN019; **Sistema Planetário** SHALL aceitar somente os dez tipos internos do RF025; todas as escalas SHALL filtrar o painel e o **Nova localidade**, `salvar_mapa` SHALL recusar com erro de domínio qualquer marcador fora da escala, inclusive **Não definido**, sem gravar o documento, e a localidade raiz do tipo **Mundo** SHALL ficar fora do painel de localidades dos mapas (RF019-TL011, RF019-RN002, RF019-RN019, RF019-CA025, RF019-CA029, RF025-RN003, RF025-CA009).
 
 #### Scenario: Painel filtrado
 - **GIVEN** um mapa de **Cidade**
@@ -526,6 +531,11 @@ Mapas de **Cidade** e **Bairro** SHALL desenhar uma planta funcional em SVG no p
 - **GIVEN** o mundo tem a localidade raiz do tipo **Mundo**
 - **WHEN** o escritor abre o painel de qualquer mapa
 - **THEN** a raiz não aparece como localidade posicionável (RF019-TL011, RF019-CA029)
+
+#### Scenario: Sistema Planetário
+- **GIVEN** um mapa de **Sistema Planetário**
+- **WHEN** o escritor abre o painel ou tenta salvar uma **Cidade**
+- **THEN** vê somente os dez tipos internos e o domínio recusa o tipo público (RF025-RN003, RF025-CA009)
 
 ### Requirement: Cômodos e portas de Prédio/Casa
 Em mapas de **Prédio/Casa**, o editor SHALL desenhar cada localidade como um cômodo retangular com o nome no centro, permitir mover o retângulo pelo corpo e redimensioná-lo pelas oito alças (cantos e lados), e SHALL oferecer a ferramenta **Porta** para colocar passagens nas paredes, com lado, posição e largura editáveis; o cômodo SHALL ter no mínimo 40 unidades e ficar inteiro dentro do plano, e a porta SHALL acompanhar o cômodo e ser removida com ele (RF019-TL012, RF019-FL011, RF019-RN020, RF019-RN021, RF019-CA026, RF019-CA027).
@@ -610,4 +620,160 @@ O editor SHALL permitir que uma localidade seja associada a vários mapas soment
 - **GIVEN** uma localidade já estava no mapa antes da regra
 - **WHEN** o escritor move ou edita o mapa e salva
 - **THEN** a associação existente continua e o salvamento não é bloqueado por duplicatas legadas (RF019-RN024)
+
+### Requirement: Sistema Planetário
+A escala **Sistema Planetário** SHALL desenhar um fundo estelar **Negro** (padrão) ou **Branco**, com campo de estrelas e **círculos concêntricos** adaptados ao contraste do fundo, centralizados na primeira **Estrela** do mapa ou no centro do plano quando não houver estrela, SHALL oferecer uma paleta com os dez tipos internos — **Estrela**, **Planeta Habitável**, **Planeta Inóspito**, **Lua**, **Asteroide**, **Agrupamento de Asteroides**, **Estação Espacial**, **Anomalia Cósmica**, **Buraco Negro** e **Nuvem de Poeira** —, SHALL desenhar cada tipo com **quatro variantes fixas** de SVG, SHALL permitir criar pela paleta com Nome, Tipo, Variante e Tamanho, SHALL mostrar o nome completo de cada localidade no mapa — quebrando em linhas e reduzindo a fonte quando necessário, sem reticências —, SHALL permitir mover e redimensionar proporcionalmente o desenho entre 40 e 400 unidades, inteiro no plano, e SHALL manter as ferramentas de Polígono, Ligação, apagar, desfazer/refazer, pan/zoom e **Salvar** (RF025-TL001 a RF025-TL009, RF025-TL013, RF025-FL001 a RF025-FL004, RF025-RN001 a RF025-RN015, RF025-RN020, RF025-CA001 a RF025-CA014, RF025-CA019).
+
+#### Scenario: Fundo estelar
+- **GIVEN** um mapa de **Sistema Planetário** aberto
+- **WHEN** o canvas é desenhado sem trocar o fundo
+- **THEN** mostra o fundo escuro, as estrelas e as órbitas concêntricas, com **Negro** no seletor de **Fundo** (RF025-TL002, RF025-RN004, RF025-CA002)
+
+#### Scenario: Fundo branco
+- **GIVEN** um mapa de **Sistema Planetário** aberto
+- **WHEN** o escritor escolhe **Branco** no seletor de **Fundo**
+- **THEN** o plano fica `#ffffff`, as órbitas e os desenhos continuam visíveis e os nomes ficam escuros com contorno branco (RF025-TL013, RF025-RN020, RF025-CA019)
+
+#### Scenario: Fundo branco persiste
+- **GIVEN** o mapa está com o fundo **Branco**
+- **WHEN** o escritor salva, reabre o mapa e abre o livro ou o PDF
+- **THEN** o fundo claro continua aplicado (RF025-RN020, RF025-CA019)
+
+#### Scenario: Paleta de corpos
+- **GIVEN** o editor de um mapa de **Sistema Planetário**
+- **WHEN** o escritor observa o painel esquerdo
+- **THEN** vê os dez tipos, cada um com quatro variantes fixas disponíveis na modal (RF025-TL003, RF025-TL009, RF025-RN005, RF025-RN014, RF025-CA003, RF025-CA013)
+
+#### Scenario: Criar e redimensionar
+- **GIVEN** a paleta está visível
+- **WHEN** o escritor escolhe **Lua**, informa Nome, Variante e Tamanho e salva, depois arrasta uma alça de canto
+- **THEN** o corpo aparece no centro da visão, com o nome completo abaixo, e o novo tamanho é quadrado e proporcional (RF025-TL004, RF025-TL005, RF025-FL001, RF025-FL002, RF025-RN006, RF025-CA004, RF025-CA005)
+
+#### Scenario: Editar pelo duplo clique
+- **GIVEN** um corpo celeste está no mapa
+- **WHEN** o escritor dá duplo clique nele
+- **THEN** a modal reabre com Nome, Tipo, Variante e Tamanho (RF025-FL003, RF025-CA006)
+
+#### Scenario: Nome grande
+- **GIVEN** uma localidade tem um nome maior que a largura do marcador
+- **WHEN** o mapa é desenhado
+- **THEN** o nome aparece inteiro, em mais de uma linha se preciso, com fonte reduzida e sem reticências (RF025-RN013, RF025-CA012)
+
+#### Scenario: Variantes do tipo
+- **GIVEN** um corpo do tipo **Planeta Habitável**
+- **WHEN** o escritor abre a modal
+- **THEN** vê **Oceânico**, **Terroso**, **Com Anéis** e **Gélido**, escolhe **Com Anéis** e salva
+- **THEN** o mapa, a árvore e o PDF passam a usar o desenho com anéis (RF025-RN014, RF025-CA013)
+
+#### Scenario: Troca de tipo
+- **GIVEN** um corpo do tipo **Lua** com a variante **Gelada**
+- **WHEN** o escritor muda o tipo para **Estrela**
+- **THEN** a variante volta para a primeira opção do novo tipo (RF025-RN015, RF025-CA014)
+
+#### Scenario: Tamanho inválido
+- **GIVEN** um corpo celeste fora dos limites ou não quadrado
+- **WHEN** o escritor tenta salvar
+- **THEN** o domínio recusa com erro e nada é gravado (RF025-RN006, RF025-CA009)
+
+#### Scenario: Órbitas acompanham a estrela
+- **GIVEN** o mapa tem uma **Estrela**
+- **WHEN** o escritor a move
+- **THEN** o centro das órbitas acompanha a nova posição (RF025-TL002, RF025-CA002)
+
+### Requirement: Seleção visual do tipo do corpo celeste
+Na modal de Localidade de um corpo celeste, o sistema SHALL NOT oferecer seleção de **Tipo**, porque ele já é definido pelo desenho escolhido na paleta ou pelo corpo existente, SHALL mostrar o tipo apenas como contexto e SHALL exibir somente a **grade visual com as quatro imagens de variante**, com a variante atual destacada e `aria-pressed`; clicar em outra imagem SHALL trocar a variante, salvar a Localidade SHALL inserir o corpo/variante no mapa imediatamente e a seleção SHALL NOT abrir a modal de alterações pendentes (RF025-TL004, RF025-TL009, RF025-RN016, RF025-RN018, RF025-CA013, RF025-CA015, RF025-CA017).
+
+#### Scenario: Modal do corpo sem seleção de tipo
+- **GIVEN** o escritor clica no desenho **Lua** da paleta
+- **WHEN** a modal abre
+- **THEN** não há grade nem listbox de Tipo para selecionar; a modal mostra **Tipo: Lua** apenas como contexto e as quatro imagens de variante (RF025-TL009, RF025-RN016, RF025-CA015)
+
+#### Scenario: Escolher a variante pela imagem
+- **GIVEN** a modal de um **Planeta Habitável** está aberta
+- **WHEN** o escritor clica na imagem **Com Anéis** e salva
+- **THEN** o corpo aparece no mapa com a variante **Com Anéis**, sem diálogo de alterações pendentes por causa da seleção (RF025-TL009, RF025-RN014, RF025-RN016, RF025-CA013, RF025-CA017)
+
+#### Scenario: Editar um corpo existente
+- **GIVEN** existe um corpo **Lua** com a variante **Gelada**
+- **WHEN** o escritor dá duplo clique nele
+- **THEN** a modal abre com **Tipo: Lua** e a imagem **Gelada** destacada; o Tipo não é editável (RF025-TL009, RF025-RN016, RF025-CA015)
+
+#### Scenario: Salvar insere no mapa
+- **GIVEN** o escritor preencheu Nome e Variante na modal de um novo corpo
+- **WHEN** clica em **Salvar** e depois em **Salvar** no mapa
+- **THEN** o corpo e a variante escolhida estão no documento gravado, mesmo que o clique no mapa seja imediato (RF025-RN018, RF025-CA017)
+
+#### Scenario: Localidade comum
+- **GIVEN** a modal de uma Localidade comum está aberta
+- **WHEN** o escritor abre o campo de Tipo
+- **THEN** o listbox com os 49 tipos + **Não definido** continua igual (RF018-TL002, RF025-RN012)
+
+### Requirement: Sistema Estelar na árvore
+O sistema SHALL criar uma Localidade interna do tipo **Sistema Estelar** para cada mapa de **Sistema Planetário**, filha da raiz do mundo, SHALL ancorar o mapa nessa Localidade, SHALL manter os corpos celestes do mapa como filhos do sistema e SHALL permitir vários sistemas estelares no mesmo mundo; a migração **v29** SHALL criar o sistema dos mapas legados e reparentar os corpos (RF025-TL010, RF025-RN017, RF025-CA016).
+
+#### Scenario: Criar mapa de Sistema Planetário
+- **GIVEN** o mundo está salvo
+- **WHEN** o escritor cria um mapa do tipo **Sistema Planetário** com o nome **Sistema Gama**
+- **THEN** a aba Localidades mostra **Sistema Gama** como filho do mundo, o mapa aponta para ele e os corpos do mapa ficam dentro dele (RF025-TL010, RF025-RN017, RF025-CA016)
+
+#### Scenario: Vários sistemas no mundo
+- **GIVEN** o mundo já tem **Sistema Alpha**
+- **WHEN** o escritor cria outro mapa de Sistema Planetário chamado **Sistema Beta**
+- **THEN** a árvore mostra os dois sistemas lado a lado como filhos do mundo (RF025-RN017, RF025-CA016)
+
+#### Scenario: Corpo arrastado para o mapa
+- **GIVEN** um corpo celeste está em outro ponto da árvore
+- **WHEN** o escritor o arrasta para o mapa de Sistema Planetário
+- **THEN** o corpo é reparentado para o Sistema Estelar daquele mapa antes de ser posicionado (RF025-RN017, RF025-CA016)
+
+#### Scenario: Mapa legado
+- **GIVEN** um banco v28 tem um mapa de Sistema Planetário sem nó de sistema
+- **WHEN** o banco migra para a v29
+- **THEN** um nó **Sistema Estelar** é criado com o nome do mapa, a âncora do mapa aponta para ele e os corpos são reparentados (RF025-RN007, RF025-RN017, RF025-CA010, RF025-CA016)
+
+#### Scenario: Sistema não é marcador
+- **GIVEN** um mapa de Sistema Planetário está aberto
+- **WHEN** o escritor observa a paleta e a lista de corpos
+- **THEN** o nó **Sistema Estelar** não aparece como corpo posicionável (RF025-RN017)
+
+### Requirement: Descrição da localidade no editor de mapas
+O editor de mapas SHALL exibir, abaixo do painel **Propriedades** e em todas as escalas, um quadro **Descrição** somente leitura com a `descricao` da Localidade selecionada, SHALL ocupar a área vertical restante da coluna, SHALL preservar quebras de linha, SHALL ter rolagem interna quando o texto for grande e SHALL mostrar **`[descrição]`** quando não houver texto, nenhuma Localidade selecionada ou a seleção for forma, porta ou ligação (RF019-TL014, RF019-RN025, RF019-CA031, RF025-TL012, RF025-RN019).
+
+#### Scenario: Localidade com descrição
+- **GIVEN** a Localidade **Porto** tem a descrição "Porto marítimo."
+- **WHEN** o escritor clica no marcador de Porto
+- **THEN** o quadro abaixo de **Propriedades** mostra "Porto marítimo." sem campo de edição (RF019-TL014, RF019-CA031)
+
+#### Scenario: Localidade sem descrição
+- **GIVEN** a Localidade selecionada não tem descrição
+- **WHEN** o painel é desenhado
+- **THEN** o quadro permanece visível e mostra **`[descrição]`** (RF019-TL014, RF019-RN025, RF019-CA031)
+
+#### Scenario: Texto grande
+- **GIVEN** a descrição é maior que a altura disponível
+- **WHEN** o escritor usa a rolagem dentro do quadro
+- **THEN** o restante do editor não se desloca e o texto continua legível (RF019-TL014, RF019-CA031)
+
+#### Scenario: Seleção sem Localidade
+- **GIVEN** uma forma, porta ou ligação está selecionada
+- **WHEN** o painel é desenhado
+- **THEN** o quadro de Descrição mostra **`[descrição]`** (RF019-TL014, RF019-CA031)
+
+### Requirement: Salvamento automático dos mapas
+O editor de mapas SHALL gravar automaticamente o documento a cada **10 segundos** quando houver alterações pendentes, SHALL usar o documento mais recente, SHALL NOT gravar em paralelo com o **Salvar** manual, SHALL NOT exibir o aviso “Mapa salvo.” nem recarregar a lista no ciclo automático e SHALL limpar o intervalo ao sair do editor; falhas SHALL manter a pendência para a próxima tentativa (RF019-TL015, RF019-RN026, RF019-CA032).
+
+#### Scenario: Alteração salva em 10 s
+- **GIVEN** o editor de mapa está aberto e sem pendências
+- **WHEN** o escritor move um marcador e espera 10 segundos sem clicar em **Salvar**
+- **THEN** a nova posição está gravada e o selo **Alterações não salvas** desaparece (RF019-TL015, RF019-RN026, RF019-CA032)
+
+#### Scenario: Salvar manual
+- **GIVEN** há alterações pendentes
+- **WHEN** o escritor clica em **Salvar** antes do ciclo automático
+- **THEN** o salvamento manual acontece normalmente, mostra o aviso e o timer não dispara outro salvamento em paralelo (RF019-RN026, RF019-CA032)
+
+#### Scenario: Erro no auto-save
+- **GIVEN** o salvamento automático falha
+- **WHEN** o ciclo termina
+- **THEN** a pendência continua e o próximo ciclo tenta de novo (RF019-RN026)
 

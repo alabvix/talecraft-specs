@@ -567,3 +567,75 @@ O sistema SHALL evoluir o esquema para a **v26** por um passo **aditivo** que ac
 - **WHEN** o texto do capítulo é gravado e relido
 - **THEN** o HTML é preservado exatamente, inclusive formatação e alinhamento (RF023-RN008, RF023-CA003)
 
+### Requirement: Migração v27 do Sistema Planetário
+O sistema SHALL aplicar a migração aditiva **v27**, que recria `localidade` para aceitar os dez tipos internos do Sistema Planetário e `mapa` para aceitar a escala **Sistema Planetário**, preservando ids, raiz, hierarquia, mapas, âncoras e os filhos de mapa, sem editar passos publicados e sem criar tabela nova (RF025-RN007, RF025-RN008, RF025-CA010).
+
+#### Scenario: Banco da v26 migra para a v27
+- **GIVEN** um banco na v26 com um mundo, a raiz, uma localidade filha, um mapa, um marcador e uma porta
+- **WHEN** o banco é reaberto
+- **THEN** a versão passa a ser 27 e todos os registros continuam com os mesmos ids (RF025-RN007, RF025-CA010)
+
+#### Scenario: Tipos internos aceitos
+- **GIVEN** um banco já na v27
+- **WHEN** o domínio grava os dez tipos internos
+- **THEN** o `CHECK` de `localidade` aceita todos e o `CHECK` de `mapa` aceita **Sistema Planetário** (RF025-RN001, RF025-RN002, RF025-RN007)
+
+#### Scenario: Escala antiga continua válida
+- **GIVEN** um mapa existente de **Mundo**, **Região**, **Cidade**, **Bairro** ou **Prédio/Casa**
+- **WHEN** o banco migra para a v27
+- **THEN** a escala e os filhos do mapa são preservados (RF025-RN012, RF025-CA010)
+
+### Requirement: Migração v28 da variante do corpo celeste
+O sistema SHALL aplicar a migração aditiva **v28**, acrescentando `variante TEXT NOT NULL DEFAULT ''` em `localidade` e preenchendo os corpos celestes existentes com a primeira variante do seu tipo, sem recriar a tabela e sem alterar localidades comuns (RF025-RN007, RF025-RN014, RF025-CA010).
+
+#### Scenario: Banco da v27 migra para a v28
+- **GIVEN** um banco na v27 com uma **Estrela** e uma **Lua** sem variante
+- **WHEN** o banco é reaberto
+- **THEN** a versão passa a ser 28 e a Estrela recebe `amarela` e a Lua recebe `rochosa` (RF025-RN014, RF025-CA010)
+
+#### Scenario: Localidade comum continua vazia
+- **GIVEN** uma localidade do tipo **Cidade**
+- **WHEN** o banco migra para a v28
+- **THEN** a coluna `variante` continua vazia e o tipo comum não muda (RF025-RN014, RF025-CA010)
+
+### Requirement: Migração v29 do Sistema Estelar
+O sistema SHALL aplicar a migração **v29**, que recria `localidade` para aceitar o tipo interno **Sistema Estelar**, cria um nó de sistema para cada mapa de **Sistema Planetário** que ainda não tem um, aponta a âncora do mapa para ele e reparenta os corpos daquele mapa, sem recriar `mapa` e sem perder ids, raiz, hierarquia, variantes ou filhos (RF025-RN007, RF025-RN017, RF025-CA010, RF025-CA016).
+
+#### Scenario: Mapa legado sem sistema
+- **GIVEN** um banco na v28 tem um mapa de Sistema Planetário com âncora vazia e dois corpos
+- **WHEN** o banco é reaberto
+- **THEN** a v29 cria um **Sistema Estelar** com o nome do mapa, aponta a âncora para ele e coloca os dois corpos como filhos (RF025-RN017, RF025-CA016)
+
+#### Scenario: Vários mapas legados
+- **GIVEN** o mesmo mundo tem dois mapas de Sistema Planetário
+- **WHEN** o banco migra para a v29
+- **THEN** cada mapa ganha o seu próprio sistema, ambos filhos da raiz, e cada corpo fica no sistema do seu mapa (RF025-RN017, RF025-CA016)
+
+#### Scenario: Tipos antigos preservados
+- **GIVEN** a v28 tem localidades comuns e corpos celestes
+- **WHEN** a v29 recria `localidade`
+- **THEN** ids, raiz, hierarquia, variantes e a FK de mapa/localidade continuam válidos (RF025-RN007, RF025-RN012, RF025-CA010)
+
+### Requirement: Migração v30 do fundo do Sistema Planetário
+O sistema SHALL aplicar a migração **v30**, que recria `mapa` para aceitar os fundos **negro** e **branco** além dos cinco fundos comuns, copia ids, mundo, nome, tipo, âncora, fundo e datas, recria o índice, normaliza mapas de **Sistema Planetário** que ainda usam um fundo comum para **negro** e SHALL manter o fundo das demais escalas (RF025-RN004, RF025-RN020, RF025-CA010, RF025-CA019).
+
+#### Scenario: Banco da v29 migra para a v30
+- **GIVEN** um banco na v29 com um mapa de Sistema Planetário em `papel` e uma Região em `grade`
+- **WHEN** o banco é reaberto
+- **THEN** a versão passa a ser 30, o Sistema Planetário fica em `negro` e a Região continua em `grade` (RF025-RN020, RF025-CA019)
+
+#### Scenario: Fundo branco aceito
+- **GIVEN** um mapa de Sistema Planetário na v30
+- **WHEN** o escritor grava o fundo `branco`
+- **THEN** o `CHECK` do banco aceita o valor (RF025-RN004, RF025-RN020)
+
+#### Scenario: Fundo comum recusado no Sistema
+- **GIVEN** um mapa de Sistema Planetário na v30
+- **WHEN** o banco tenta gravar `papel`
+- **THEN** o `CHECK` recusa o valor (RF025-RN004, RF025-CA019)
+
+#### Scenario: Fundo do Sistema recusado nas outras escalas
+- **GIVEN** um mapa de **Mundo** na v30
+- **WHEN** o banco tenta gravar `negro` ou `branco`
+- **THEN** o `CHECK` recusa o valor e os cinco fundos comuns continuam válidos (RF025-RN004, RF025-RN012)
+

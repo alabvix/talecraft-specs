@@ -99,7 +99,7 @@ A **exclusão** de entradas SHALL NOT fazer parte deste requisito. A **associaç
 - **AND** NÃO SHALL existir associação entre entradas e livros/capítulos neste requisito.
 
 ### Requirement: Localidades com imagem, tipo e hierarquia
-O sistema SHALL exibir a categoria **Localidades** como uma **árvore expansível** com a localidade raiz do tipo **Mundo** fixa no topo e sem **Editar** — cada nó com miniatura da imagem ou, sem imagem, o **ícone do Tipo da Localidade** no estilo do **Tipo do Mundo** no mesmo quadradinho, **Nome**, **Tipo** e contador de filhos, filhos indentados e ordem alfabética por nível —, SHALL permitir **Nova Localidade** e **Editar**, com toda localidade tendo um pai do mesmo mundo e a raiz como pai padrão, e a janela da localidade SHALL ter **Tipo da Localidade** (lista fechada de 49 valores em ordem alfabética + **Não definido**), **Imagem** (JPG/PNG/WEBP até 4 MB, copiada para `<app_data_dir>/localidades/`) e **Fica dentro de** (localidade pai do mesmo mundo, obrigatória, com a raiz do mundo), recusando ciclos no domínio e a edição da própria raiz (RF018-TL001 a RF018-TL003, RF018-FL001 a RF018-FL005, RF018-RN003 a RF018-RN006, RF018-CA001 a RF018-CA011, RF018-CA020).
+O sistema SHALL exibir a categoria **Localidades** como uma **árvore expansível** com a localidade raiz do tipo **Mundo** fixa no topo e sem **Editar** — cada nó com miniatura da imagem ou, sem imagem, o **ícone do Tipo da Localidade** no estilo do **Tipo do Mundo** no mesmo quadradinho, **Nome**, **Tipo** e contador de filhos, filhos indentados e ordem alfabética por nível —, SHALL permitir **Nova Localidade** e **Editar**, com toda localidade tendo um pai do mesmo mundo e a raiz como pai padrão, e a janela da localidade SHALL ter **Tipo da Localidade** (lista fechada de 49 valores em ordem alfabética + **Não definido**, acrescida dos dez tipos internos do RF025 quando a localidade já é um corpo celeste), **Variante do desenho** (quatro opções fixas do tipo interno, gravadas em `localidade.variante`), **Imagem** (JPG/PNG/WEBP até 4 MB, copiada para `<app_data_dir>/localidades/`) e **Fica dentro de** (localidade pai do mesmo mundo, obrigatória, com a raiz do mundo), recusando ciclos no domínio e a edição da própria raiz (RF018-TL001 a RF018-TL003, RF018-FL001 a RF018-FL005, RF018-RN003 a RF018-RN006, RF018-CA001 a RF018-CA011, RF018-CA020, RF025-TL007, RF025-TL009, RF025-RN002, RF025-RN011, RF025-RN014, RF025-CA007, RF025-CA013).
 
 #### Scenario: Árvore com vários níveis
 - **GIVEN** o mundo tem a Cidade **Porto**, o Bairro **Centro** dentro dela e a Casa **Solar** dentro do bairro
@@ -141,6 +141,16 @@ O sistema SHALL exibir a categoria **Localidades** como uma **árvore expansíve
 - **WHEN** o escritor observa a árvore
 - **THEN** o quadradinho antes do nome mostra o ícone do **Tipo da Localidade** no estilo do **Tipo do Mundo**; tipos sem glifo e **Não definido** continuam com o quadrado vazio (RF018-TL003, RF018-CA007)
 
+#### Scenario: Corpo celeste na árvore
+- **GIVEN** o escritor criou uma **Lua** pelo mapa de Sistema Planetário com a variante **Gelada**
+- **WHEN** ele abre a aba **Localidades**
+- **THEN** a **Lua** aparece com o desenho da variante escolhida e os seus dados de Localidade (RF025-TL007, RF025-RN002, RF025-RN011, RF025-RN014, RF025-CA007, RF025-CA013)
+
+#### Scenario: Editar a variante pela árvore
+- **GIVEN** um corpo celeste está na árvore
+- **WHEN** o escritor abre **Editar** e escolhe outra variante
+- **THEN** a árvore, o mapa, o livro e o PDF passam a usar o novo desenho (RF025-TL009, RF025-RN014, RF025-CA013)
+
 #### Scenario: Escolher o pai
 - **GIVEN** o mundo tem **Porto** e **Centro** (dentro de Porto)
 - **WHEN** o escritor edita **Centro** e abre **Fica dentro de**
@@ -176,8 +186,44 @@ O sistema SHALL exibir a categoria **Localidades** como uma **árvore expansíve
 - **WHEN** o banco migra para a v19
 - **THEN** a localidade fica com **Não definido**, sem imagem e na raiz, e os tipos novos passam a ser aceitos (RF018-RN002, RF018-RN006, RF018-CA015)
 
-#### Scenario: Paginação com raiz fixa
-- **GIVEN** a raiz do mundo tem mais de 20 filhos
+#### Scenario: Seletor comum sem tipos internos
+- **GIVEN** a janela de nova localidade comum está aberta
+- **WHEN** o escritor abre o campo **Tipo da Localidade**
+- **THEN** os dez tipos do Sistema Planetário não aparecem; eles só são oferecidos pela paleta do mapa (RF025-RN002, RF025-CA003)
+
+### Requirement: Sistema Estelar como nó do mundo
+O sistema SHALL aceitar a Localidade interna do tipo **Sistema Estelar** na árvore de Localidades, sempre como filha da raiz do mundo, SHALL exibi-la com o ícone próprio de sistema e o tipo **Sistema Estelar**, SHALL permitir renomeá-la e editar descrição/história/imagem, mas SHALL manter o tipo e o pai somente leitura, e SHALL permitir que os corpos celestes sejam seus filhos (RF025-TL010, RF025-RN017, RF025-CA016).
+
+#### Scenario: Sistema na árvore
+- **GIVEN** o mundo **Kepler** tem o sistema **Sistema Alpha**
 - **WHEN** o escritor abre a aba **Localidades**
-- **THEN** a raiz fica visível no topo e os filhos são paginados de 20 em 20, sem cortar subárvores (RF018-RN005, RF018-CA019)
+- **THEN** **Sistema Alpha** aparece no primeiro nível, abaixo da raiz, com o tipo **Sistema Estelar** e o ícone de sistema (RF025-TL010, RF025-RN017, RF025-CA016)
+
+#### Scenario: Corpos dentro do sistema
+- **GIVEN** o sistema tem a Estrela e três planetas
+- **WHEN** o escritor expande o nó do sistema
+- **THEN** a Estrela e os planetas aparecem indentados abaixo dele (RF025-RN017, RF025-CA016)
+
+#### Scenario: Editar o sistema
+- **GIVEN** o escritor abre **Editar** no nó do sistema
+- **WHEN** ele tenta trocar o tipo ou o pai
+- **THEN** o tipo e o pai estão em modo somente leitura; nome, descrição, história e imagem continuam editáveis (RF025-RN017, RF025-CA016)
+
+### Requirement: Título da modal com o tipo
+A modal de Localidade SHALL exibir no título **Nova/Editar + Tipo** quando o tipo estiver definido — **Nova Lua**, **Editar Lua**, **Editar Planeta Habitável**, **Editar Sistema Estelar**, **Nova Cidade** —, SHALL manter o mesmo texto no `aria-label` e SHALL cair para **Localidade** quando o tipo for **Não definido**; as demais entidades continuam usando o singular do cadastro (RF025-TL011, RF025-CA018).
+
+#### Scenario: Corpo celeste novo
+- **GIVEN** o escritor clica no desenho **Lua** da paleta
+- **WHEN** a modal abre
+- **THEN** o título é **Nova Lua** (RF025-TL011, RF025-CA018)
+
+#### Scenario: Corpo celeste existente
+- **GIVEN** existe um corpo **Planeta Habitável**
+- **WHEN** o escritor o edita
+- **THEN** o título é **Editar Planeta Habitável** (RF025-TL011, RF025-CA018)
+
+#### Scenario: Localidade comum
+- **GIVEN** a modal de Localidade comum está aberta com o tipo **Cidade**
+- **WHEN** o escritor observa o título
+- **THEN** vê **Nova Cidade** ou **Editar Cidade**; em **Não definido**, vê **Localidade** (RF025-TL011, RF025-CA018)
 

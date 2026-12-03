@@ -5,6 +5,43 @@
 > como `src/`, `src-tauri/`, `scripts/`, `package.json` e `docs/setup.md` citados
 > abaixo pertencem ao repositório do aplicativo, não a este.
 
+> **Fechamento (02/12/2026 — Sistema Planetário):** o RF025 acrescenta a escala
+> **Sistema Planetário** aos Mapas do Mundo, com fundos **Negro** (padrão) e
+> **Branco**, órbitas concêntricas em verde-limão/branco (negro) ou verde/cinza
+> (branco) e dez tipos internos de corpo celeste. Os corpos são **Localidades** e
+> aparecem na árvore, mas os tipos ficam fora do seletor comum do RF018. Cada
+> tipo tem **quatro variantes fixas** de desenho, escolhidas numa **grade visual
+> com as quatro imagens** e gravadas em `localidade.variante`. A modal do corpo
+> **não tem seleção de Tipo**: ele vem da paleta ou do corpo existente e aparece
+> só como contexto; a única seleção é a grade de variantes, e o título mostra
+> **Nova/Editar + Tipo**. O mapa cria uma Localidade interna **Sistema Estelar**
+> filha do mundo, ancora o mapa nela e mantém os corpos como filhos; um mundo
+> pode ter vários sistemas. O nome completo aparece no mapa, com quebra de linha
+> e fonte reduzida sem reticências. O desenho é redimensionado proporcionalmente
+> (40–400) e o editor mantém Polígono, Ligação, undo/redo, pan/zoom e Salvar. A
+> modal e o cabeçalho do editor oferecem **Fundo: Negro/Branco**; o modo branco
+> usa `#ffffff`, nomes escuros com contorno branco e contorno nos desenhos. Em
+> todas as escalas, o painel direito tem **Propriedades** e, abaixo, um quadro
+> **Descrição** somente leitura, com `[descrição]` quando vazio e rolagem para
+> textos grandes; o editor faz **auto-save a cada 10 s** quando há pendência.
+> Livro e PDF reutilizam o `MapaCanvas`. Ao salvar a modal, o corpo/variante entra
+> no mapa na hora e o Salvar do mapa usa o documento mais recente. Migração
+> **v27** recria `localidade` e `mapa`; a **v28** acrescenta `variante`; a
+> **v29** acrescenta **Sistema Estelar**, cria os sistemas legados e reparenta os
+> corpos; a **v30** amplia o `CHECK` de fundo e normaliza o Sistema Planetário
+> antigo para **negro**. Banco na **v30**, **200 testes Rust**, `verificar-rf025`
+> **22/22**, `verificar-rf019` **44/44**, `verificar-rf018` **17/17**,
+> `verificar-rf017` **28/28**, `verificar-rf007` **33/33**,
+> `verificar-rf011` **43/43** e `verificar-rf020` **26/26**;
+> `openspec validate --all` **23/23**. Changes arquivados em
+> `2026-12-02-rf025-sistema-planetario`,
+> `2026-12-02-rf025-ajustes-nomes-variantes`,
+> `2026-12-02-rf025-seletor-visual-tipo`,
+> `2026-12-02-rf025-variantes-imagens-sistema-arvore`,
+> `2026-12-02-rf025-modal-apenas-variantes`,
+> `2026-12-02-rf025-ajustes-descricao-autosave` e
+> `2026-12-03-rf025-fundo-branco-sistema`.
+
 > **Fechamento (29/11/2026 — Escrita de capítulos):** o RF023 acrescenta a aba
 > **Escrita** ao painel do capítulo, com editor rico Tiptap (negrito, itálico,
 > sublinhado, títulos, listas, citação, alinhamento, desfazer/refazer), contador
@@ -316,12 +353,13 @@ talecraft/
 │   ├── verificar-rf016.mjs    gráficos: progressão, arcos e marcadores (14/14)
 │   ├── verificar-rf017.mjs    Worldbuilding do livro: abas e associação (26/26)
 │   ├── verificar-rf018.mjs    localidades: imagem, tipo e hierarquia (17/17)
-│   ├── verificar-rf019.mjs    mapas do mundo, editor, livro e PDF (43/43)
+│   ├── verificar-rf019.mjs    mapas do mundo, editor, descrição, livro e PDF (44/44)
 │   ├── verificar-rf020.mjs    alterações pendentes: selo, navegação e modais (26/26)
 │   ├── verificar-rf021.mjs    criação de personagem/mundo no livro e overlay (13/13)
 │   ├── verificar-rf022.mjs    Configurações e escala de leitura (11/11)
 │   ├── verificar-rf023.mjs    escrita do capítulo: editor, autosave e foco (15/15)
 │   ├── verificar-rf024.mjs    menu lateral retrátil: raiz, livro e persistência (10/10)
+│   ├── verificar-rf025.mjs    Sistema Planetário: fundos, título, variantes, descrição, auto-save e árvore (22/22)
 │   └── verificar-janela-maximizada.mjs  janela maximizada com barra (3/3)
 ├── index.html                 HTML do Vite (monta o React)
 ├── vite.config.js             configuração do Vite (porta 1420)
@@ -1854,7 +1892,7 @@ usuário, renderizada no servidor com `<html th:attr="data-theme=${prefs.tema}">
   `openspec validate --all` → 23 passed, 0 failed.
 - **Comandos:** `npm run tauri dev` (executa), `npm run tauri build`
   (compila → `src-tauri/target/release/talecraft.exe` + MSI/NSIS),
-  `npm run verificar:rust` (fmt + Clippy `-D warnings` + 188 testes) e
+  `npm run verificar:rust` (fmt + Clippy `-D warnings` + 200 testes) e
   `cargo test --manifest-path src-tauri/Cargo.toml --lib` (testes isolados).
 - **Guia de ambiente** em `documents/setup.md`.
 - **Comandos Rust (71 no total):** `mensagem_inicial` (RF001),
@@ -1866,17 +1904,22 @@ usuário, renderizada no servidor com `<html th:attr="data-theme=${prefs.tema}">
   (RF017), os três de localidades (RF018), os cinco de mapas do mundo (RF019) e
   `montar_documento_mundo` (Documento do Mundo completo), além de
   `salvar_texto_capitulo` (RF023). Todos no `invoke_handler`.
-- **Estado em 29/11/2026:** banco na **v26**, RF020, filtro de Personagens por
-  livro, criação de personagem/mundo no livro, Configurações, Escrita de
-  capítulos e menu lateral retrátil implementados, **188 testes Rust**,
-  `verificar-rf004` **26/26**, `verificar-rf011` **43/43**, `verificar-rf015`
-  **31/31**, `verificar-rf020` **26/26**, `verificar-rf021` **13/13**,
+- **Estado em 02/12/2026:** banco na **v30**, com Sistema Planetário (RF025) —
+  fundos **Negro**/**Branco**, nomes completos, variantes em grade de imagens,
+  tipo fixo sem seleção na modal, título com o tipo, hierarquia **Sistema
+  Estelar → corpos** na árvore, painel de Descrição e auto-save de 10 s nos
+  mapas —, RF020, filtro de Personagens por livro, criação de personagem/mundo
+  no livro, Configurações, Escrita de capítulos e menu lateral retrátil
+  implementados, **200 testes Rust**, `verificar-rf004` **26/26**,
+  `verificar-rf011` **43/43**,
+  `verificar-rf015` **31/31**, `verificar-rf019` **44/44**,
+  `verificar-rf020` **26/26**, `verificar-rf021` **13/13**,
   `verificar-rf022` **11/11**, `verificar-rf023` **15/15**,
-  `verificar-rf024` **10/10**, `openspec validate --all` **23/23**. Nenhum
-  change ativo.
-- **Pendências conhecidas do app:** RF001–RF024 concluídos, validados e
-  **ARQUIVADOS**. O documento hoje define RF001–RF024; os próximos requisitos
-  (RF025+) ainda precisam ser escritos antes de virarem change.
+  `verificar-rf024` **10/10** e `verificar-rf025` **22/22**;
+  `openspec validate --all` **23/23**. Nenhum change ativo.
+- **Pendências conhecidas do app:** RF001–RF025 concluídos, validados e
+  **ARQUIVADOS**. O documento hoje define RF001–RF025; os próximos requisitos
+  (RF026+) ainda precisam ser escritos antes de virarem change.
 
 ### Protótipo (referência visual — HTML + CSS)
 
