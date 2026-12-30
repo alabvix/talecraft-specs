@@ -5,6 +5,14 @@
 > como `src/`, `src-tauri/`, `scripts/`, `package.json` e `docs/setup.md` citados
 > abaixo pertencem ao repositório do aplicativo, não a este.
 
+> **Fechamento (03/12/2026 — gênero Ficção Histórica):** o RF011 ganha o
+> sétimo gênero principal **Ficção Histórica**, com onze subgêneros (**Adulto**,
+> **Gótico**, **Aventura**, **Fantasia**, **Gore**, **Sobrenatural**, **Noir**,
+> **Comédia**, **Político**, **Militar** e **Distopia**). A migração **v31**
+> recria `livro` e `livro_subgenero` para ampliar os `CHECK`s e preservar
+> `tipo_narrativa`, subgêneros e vínculos. Banco na **v31**, **201 testes
+> Rust**, `verificar-rf011` **44/44** e `openspec validate --all` **23/23**.
+
 > **Fechamento (02/12/2026 — Sistema Planetário):** o RF025 acrescenta a escala
 > **Sistema Planetário** aos Mapas do Mundo, com fundos **Negro** (padrão) e
 > **Branco**, órbitas concêntricas em verde-limão/branco (negro) ou verde/cinza
@@ -1904,14 +1912,15 @@ usuário, renderizada no servidor com `<html th:attr="data-theme=${prefs.tema}">
   (RF017), os três de localidades (RF018), os cinco de mapas do mundo (RF019) e
   `montar_documento_mundo` (Documento do Mundo completo), além de
   `salvar_texto_capitulo` (RF023). Todos no `invoke_handler`.
-- **Estado em 02/12/2026:** banco na **v30**, com Sistema Planetário (RF025) —
-  fundos **Negro**/**Branco**, nomes completos, variantes em grade de imagens,
-  tipo fixo sem seleção na modal, título com o tipo, hierarquia **Sistema
-  Estelar → corpos** na árvore, painel de Descrição e auto-save de 10 s nos
-  mapas —, RF020, filtro de Personagens por livro, criação de personagem/mundo
-  no livro, Configurações, Escrita de capítulos e menu lateral retrátil
-  implementados, **200 testes Rust**, `verificar-rf004` **26/26**,
-  `verificar-rf011` **43/43**,
+- **Estado em 03/12/2026:** banco na **v31**, com o gênero **Ficção Histórica**
+  e seus onze subgêneros, além do Sistema Planetário (RF025) — fundos
+  **Negro**/**Branco**, nomes completos, variantes em grade de imagens, tipo
+  fixo sem seleção na modal, título com o tipo, hierarquia **Sistema Estelar →
+  corpos** na árvore, painel de Descrição e auto-save de 10 s nos mapas —,
+  RF020, filtro de Personagens por livro, criação de personagem/mundo no livro,
+  Configurações, Escrita de capítulos e menu lateral retrátil implementados,
+  **201 testes Rust**, `verificar-rf004` **26/26**,
+  `verificar-rf011` **44/44**,
   `verificar-rf015` **31/31**, `verificar-rf019` **44/44**,
   `verificar-rf020` **26/26**, `verificar-rf021` **13/13**,
   `verificar-rf022` **11/11**, `verificar-rf023` **15/15**,

@@ -85,7 +85,7 @@ O sistema SHALL exibir no **Painel do Livro** o título do livro, um subtítulo 
 - **THEN** o painel **Curva de Progressão por Capítulo** permanece visível e informa **Ainda não existem dados**, sem gráfico quebrado (RF016-TL006, RF016-RN011, RF016-CA016)
 
 ### Requirement: Dados do Livro com Tab Panel
-O sistema SHALL exibir a página **Dados do Livro** com o componente reutilizável **Tab Panel**, com as abas **Dados Gerais**, **Resumo**, **Sinopse**, **Tema**, **Conflito** e **Voz Narrativa/Tom/Tempo** nesta ordem e **Dados Gerais** selecionada ao abrir; a aba **Dados Gerais** SHALL conter título, gênero principal, subgêneros, tipo de narrativa, faixa de público, idioma e o período da história (**De** e **Até**), com **De** e **Até** lado a lado e aceitando somente dígitos, embora o período seja gravado como texto; valores legados em texto livre SHALL ser exibidos intactos, sinalizados e convertidos apenas por ação explícita do escritor, sem filtro destrutivo no primeiro caractere digitado; o **Gênero Principal** SHALL oferecer **Ficção Científica**, **Terror**, **Fantasia**, **Aventura**, **Suspense** e **Thriller**; o **Tipo de Narrativa** SHALL oferecer **Romance**, **Novela**, **Conto**, **Fábula** e **Mito** como lista opcional; a lista de subgêneros de **Fantasia** SHALL conter **Alta Fantasia**, **Fantasia Sombria**, **Distopia**, **Fantasia Urbana**, **Romantasia**, **Gótico**, **Baixa Fantasia**, **Grindark**, **Mitológica**, **Histórica**, **Científica**, **Espada e Feitiçaria**, **Épico**, **Sobrenatural**, **Político**, **Noir**, **Folk**, **Comédia** e **Adulto**; a lista de **Terror** SHALL conter **Psicológico**, **Sobrenatural**, **Gótico**, **Cósmico**, **Slasher**, **Gore**, **Folk**, **Noir**, **Comédia** e **Adulto**; **Aventura** SHALL conter **Épico**, **Sobrenatural**, **Político**, **Folk**, **Comédia** e **Histórico**; **Suspense** SHALL conter **Político**, **Noir**, **Psicológico**, **Sobrenatural**, **Cósmico** e **Adulto**; **Thriller** SHALL conter **Político**, **Noir**, **Psicológico**, **Slasher**, **Gore**, **Cósmico** e **Adulto**; a página SHALL ter somente a ação **Salvar**, sem o botão **Descartar** nem ação equivalente; a seleção de subgêneros SHALL ser preservada por gênero enquanto o livro não for salvo, e ao voltar a um gênero os subgêneros já marcados — inclusive os salvos — SHALL reaparecer selecionados (RF011-TL004, RF011-RN004, RF011-RN012, RF011-RN018, RF011-RN019, RF012-TL001, RF012-TL003, RF012-RN005, RF013-TL001, RF011-FL004, RF011-FL009, RF011-CA008, RF011-CA009, RF011-CA015, RF011-CA023, RF011-CA024, RF012-CA001, RF012-CA006, RF013-CA001).
+O sistema SHALL exibir a página **Dados do Livro** com o componente reutilizável **Tab Panel**, com as abas **Dados Gerais**, **Resumo**, **Sinopse**, **Tema**, **Conflito** e **Voz Narrativa/Tom/Tempo** nesta ordem e **Dados Gerais** selecionada ao abrir; a aba **Dados Gerais** SHALL conter título, gênero principal, subgêneros, tipo de narrativa, faixa de público, idioma e o período da história (**De** e **Até**), com **De** e **Até** lado a lado e aceitando somente dígitos, embora o período seja gravado como texto; valores legados em texto livre SHALL ser exibidos intactos, sinalizados e convertidos apenas por ação explícita do escritor, sem filtro destrutivo no primeiro caractere digitado; o **Gênero Principal** SHALL oferecer, em ordem alfabética, **Aventura**, **Fantasia**, **Ficção Científica**, **Ficção Histórica**, **Suspense**, **Terror** e **Thriller**; o **Tipo de Narrativa** SHALL oferecer **Romance**, **Novela**, **Conto**, **Fábula** e **Mito** como lista opcional; a lista de subgêneros de **Fantasia** SHALL conter **Alta Fantasia**, **Fantasia Sombria**, **Distopia**, **Fantasia Urbana**, **Romantasia**, **Gótico**, **Baixa Fantasia**, **Grindark**, **Mitológica**, **Histórica**, **Científica**, **Espada e Feitiçaria**, **Épico**, **Sobrenatural**, **Político**, **Noir**, **Folk**, **Comédia** e **Adulto**; a lista de **Terror** SHALL conter **Psicológico**, **Sobrenatural**, **Gótico**, **Cósmico**, **Slasher**, **Gore**, **Folk**, **Noir**, **Comédia** e **Adulto**; **Aventura** SHALL conter **Épico**, **Sobrenatural**, **Político**, **Folk**, **Comédia** e **Histórico**; **Suspense** SHALL conter **Político**, **Noir**, **Psicológico**, **Sobrenatural**, **Cósmico** e **Adulto**; **Thriller** SHALL conter **Político**, **Noir**, **Psicológico**, **Slasher**, **Gore**, **Cósmico** e **Adulto**; **Ficção Histórica** SHALL conter **Adulto**, **Gótico**, **Aventura**, **Fantasia**, **Gore**, **Sobrenatural**, **Noir**, **Comédia**, **Político**, **Militar** e **Distopia**; a página SHALL ter somente a ação **Salvar**, sem o botão **Descartar** nem ação equivalente; a seleção de subgêneros SHALL ser preservada por gênero enquanto o livro não for salvo, e ao voltar a um gênero os subgêneros já marcados — inclusive os salvos — SHALL reaparecer selecionados (RF011-TL004, RF011-RN004, RF011-RN012, RF011-RN018, RF011-RN019, RF012-TL001, RF012-TL003, RF012-RN005, RF013-TL001, RF011-FL004, RF011-FL009, RF011-CA008, RF011-CA009, RF011-CA015, RF011-CA023, RF011-CA024, RF012-CA001, RF012-CA006, RF013-CA001).
 
 #### Scenario: Seis abas na ordem
 - **GIVEN** a página Dados do Livro está aberta
@@ -119,7 +119,7 @@ O sistema SHALL exibir a página **Dados do Livro** com o componente reutilizáv
 
 #### Scenario: Subgêneros filtrados pelo gênero
 - **GIVEN** a aba **Dados Gerais** está aberta
-- **WHEN** o escritor escolhe **Ficção Científica**, **Fantasia**, **Terror**, **Aventura**, **Suspense** ou **Thriller**
+- **WHEN** o escritor escolhe **Ficção Científica**, **Fantasia**, **Terror**, **Aventura**, **Suspense**, **Thriller** ou **Ficção Histórica**
 - **THEN** a seleção múltipla de subgêneros mostra apenas a lista daquele gênero (RF011-CA008)
 
 #### Scenario: Subgêneros de Fantasia ampliados
@@ -131,6 +131,11 @@ O sistema SHALL exibir a página **Dados do Livro** com o componente reutilizáv
 - **GIVEN** o escritor escolhe **Aventura**, **Suspense** ou **Thriller**
 - **WHEN** observa a seleção múltipla de subgêneros
 - **THEN** vê exatamente a lista daquele gênero, com **Histórico** em Aventura, **Sobrenatural** em Suspense e **Slasher** e **Gore** em Thriller (RF011-RN004, RF011-CA008)
+
+#### Scenario: Subgêneros de Ficção Histórica
+- **GIVEN** o escritor escolhe **Ficção Histórica**
+- **WHEN** observa a seleção múltipla de subgêneros
+- **THEN** vê os onze valores **Adulto**, **Gótico**, **Aventura**, **Fantasia**, **Gore**, **Sobrenatural**, **Noir**, **Comédia**, **Político**, **Militar** e **Distopia** (RF011-RN004, RF011-CA008)
 
 #### Scenario: Tipo de Narrativa opcional
 - **GIVEN** a aba **Dados Gerais** está aberta
@@ -642,7 +647,7 @@ O sistema SHALL abrir, ao clicar em um personagem do elenco, um detalhe **abaixo
 - **THEN** a linha desse capítulo não aparece; a tabela lista somente Ascensão, Declínio, Apogeu e Queda, com motivo vazio exibido como **—** (RF014-RN017, RF014-CA024)
 
 ### Requirement: Worldbuilding do livro
-O sistema SHALL substituir a tela informativa da seção **Worldbuilding** do livro por um **Tab Panel** com uma aba por mundo associado — na ordem de associação, com a primeira aba ativa ao entrar e o **Nome** do mundo como rótulo —, cada aba SHALL exibir o resumo do mundo em modo somente leitura (imagem ou espaço reservado, **Nome**, **Tipo de Mundo**, **Nível Tecnológico**, **Gêneros** e **Descrição**) e as seis categorias de entradas (**Localidades**, **Raças e Povos**, **Artefatos**, **Armas**, **Eventos** e **Sistemas**) em tabela paginada com contador e **Nova entrada**, o cabeçalho SHALL oferecer **Associar mundos**, **Remover mundo** e **Abrir mundo** em livro salvo, e sem mundos associados a seção SHALL mostrar estado vazio com **Associar mundos** (RF017-TL001 a RF017-TL005, RF017-FL001 a RF017-FL006, RF017-RN001 a RF017-RN009, RF017-RN012, RF017-CA001 a RF017-CA011).
+O sistema SHALL substituir a tela informativa da seção **Worldbuilding** do livro por um **Tab Panel** com uma aba por mundo associado — na ordem de associação, com a primeira aba ativa ao entrar e o **Nome** do mundo como rótulo —, cada aba SHALL exibir o resumo do mundo em modo somente leitura (imagem ou espaço reservado, **Nome**, **Tipo de Mundo**, **Nível Tecnológico**, **Gêneros** e **Descrição**), as seis categorias de entradas (**Localidades**, **Raças e Povos**, **Artefatos**, **Armas**, **Eventos** e **Sistemas**) em tabela paginada com contador e **Nova entrada**, a aba **Mapas** depois de **Localidades** e a aba **Facções** depois de **Sistemas**, o cabeçalho SHALL oferecer **Associar mundos**, **Remover mundo** e **Abrir mundo** em livro salvo, e sem mundos associados a seção SHALL mostrar estado vazio com **Associar mundos** (RF017-TL001 a RF017-TL005, RF017-FL001 a RF017-FL006, RF017-RN001 a RF017-RN009, RF017-RN012, RF017-CA001 a RF017-CA011).
 
 #### Scenario: Seção real com um mundo associado
 - **GIVEN** um livro salvo tem o mundo **Kepler** associado
@@ -710,16 +715,31 @@ O sistema SHALL substituir a tela informativa da seção **Worldbuilding** do li
 - **THEN** as associações, a ordem das abas e a entrada continuam disponíveis (RF017-CA018)
 
 ### Requirement: Cenário Worldbuilding do capítulo com os mundos do livro
-O sistema SHALL preencher o campo **Cenário Worldbuilding** do painel do capítulo com as **Localidades** de todos os mundos associados ao livro, agrupadas por mundo, permitindo adicionar **um ou mais** cenários ao capítulo, SHALL gravar a lista escolhida na ordem de inclusão, SHALL manter o campo desabilitado com o aviso **Nenhum mundo associado a este livro** quando o livro não tiver mundo, e SHALL recusar no domínio qualquer localidade que não pertença a um mundo associado ao livro (RF017-TL009, RF017-FL007, RF017-RN007, RF017-RN015, RF017-CA012, RF017-CA013, RF017-CA023).
+O sistema SHALL preencher o campo **Cenário Worldbuilding** do painel do capítulo com o botão **Adicionar cenários**, que SHALL abrir uma modal responsiva de seleção múltipla com busca por nome, caminho, tipo ou mundo, listando as **Localidades** de todos os mundos associados ao livro agrupadas por mundo, SHALL ordenar as opções de cada mundo em pré-ordem hierárquica — pai antes dos filhos, cada filho imediatamente após o pai — com os irmãos ordenados pela grandeza do tipo (**Mundo**, **Região**, **Cidade**, **Bairro**, **Prédio/Casa**, cômodos e demais) e depois pelo nome em ordem alfabética sem diferenciar caixa ou acentos, SHALL manter as localidades já adicionadas visíveis na modal com o selo **Já adicionado** e a caixa desabilitada, SHALL permitir marcar **uma ou mais** localidades e adicioná-las ao capítulo na ordem em que foram marcadas, SHALL gravar a lista escolhida na ordem de inclusão, SHALL manter o botão desabilitado com o aviso **Nenhum mundo associado a este livro** quando o livro não tiver mundo, e SHALL recusar no domínio qualquer localidade que não pertença a um mundo associado ao livro (RF017-TL009, RF017-FL007, RF017-RN007, RF017-RN015, RF017-CA012, RF017-CA013, RF017-CA023).
 
-#### Scenario: Localidades agrupadas por mundo
+#### Scenario: Localidades agrupadas por mundo na modal
 - **GIVEN** o livro tem os mundos **Kepler** e **Ravória** associados, ambos com localidades
-- **WHEN** o escritor abre a aba **Dados do Capítulo**
-- **THEN** o select de cenário lista as localidades agrupadas por mundo e permite adicionar uma delas à lista de cenários do capítulo (RF017-TL009, RF017-CA012)
+- **WHEN** o escritor abre **Adicionar cenários** no painel do capítulo
+- **THEN** a modal responsiva lista as localidades agrupadas por mundo, com busca e caixas de marcação para selecionar uma ou mais (RF017-TL009, RF017-CA012)
+
+#### Scenario: Ordem por grandeza e hierarquia na modal de cenário
+- **GIVEN** o mundo tem a Região **Zeta**, a Cidade **Alfa** e a Cidade **Beta** dentro de Zeta, com o Bairro **Centro** e a Casa **Solar** dentro dela
+- **WHEN** o escritor abre a modal de cenário do capítulo
+- **THEN** as localidades aparecem como **Zeta**, **Zeta › Beta**, **Zeta › Beta › Centro**, **Zeta › Beta › Centro › Solar** e só depois **Alfa**, com irmãos de mesma faixa em ordem alfabética (RF017-TL009, RF017-CA012)
+
+#### Scenario: Busca e seleção múltipla de cenários
+- **GIVEN** a modal de cenário está aberta com localidades de mais de um mundo
+- **WHEN** o escritor filtra por um termo, marca duas localidades, limpa a busca e confirma **Adicionar**
+- **THEN** as marcações são mantidas durante o filtro e as duas entram no capítulo na ordem em que foram marcadas (RF017-TL009, RF017-RN015)
+
+#### Scenario: Localidade já adicionada continua visível
+- **GIVEN** a localidade **Escola Orkaniana** já está nos cenários do capítulo e tem cômodos filhos
+- **WHEN** o escritor abre **Adicionar cenários** e localiza Dalméria
+- **THEN** **Escola Orkaniana** aparece na hierarquia com o selo **Já adicionado** e a caixa desabilitada, enquanto seus cômodos continuam disponíveis (RF017-TL009, RF017-CA012)
 
 #### Scenario: Vários cenários no capítulo
 - **GIVEN** o livro tem localidades em mais de um mundo associado
-- **WHEN** o escritor adiciona dois cenários, salva e reabre o capítulo
+- **WHEN** o escritor adiciona dois cenários pela modal, salva e reabre o capítulo
 - **THEN** os dois cenários continuam gravados, na ordem em que foram adicionados, e podem ser removidos individualmente (RF017-FL007, RF017-RN015, RF017-CA023)
 
 #### Scenario: Cenário gravado e reaberto
@@ -764,30 +784,43 @@ O campo **Cenário Worldbuilding** do capítulo SHALL exibir cada localidade pel
 - **THEN** a lista de cenários mostra o mesmo caminho selecionado (RF018-FL006, RF018-CA012)
 
 ### Requirement: Mapas no Worldbuilding do livro
-A seção **Worldbuilding** do livro SHALL ganhar a aba **Mapas** depois de **Localidades**, com o seletor dos mapas do mundo da aba e a visualização **somente leitura** — pan/zoom leve, sem toolbar, sem criar, editar ou posicionar —, SHALL desenhar os cômodos com o nome central e as portas nos mapas de **Prédio/Casa**, SHALL desenhar o fundo estelar e os corpos celestes nos mapas de **Sistema Planetário** e SHALL mostrar estado vazio quando o mundo não tiver mapas (RF019-TL008, RF019-TL012, RF019-FL010, RF019-RN013, RF019-CA016, RF019-CA028, RF025-TL008, RF025-RN011, RF025-CA008).
+A seção **Worldbuilding** do livro SHALL exibir a aba **Mapas** depois de **Localidades** com a mesma gestão de mapas do mundo isolado: todos os mapas do mundo da aba em cards, **Novo mapa**, abertura do editor, edição de metadados e exclusão, SHALL desenhar os cômodos com o nome central e as portas nos mapas de **Prédio/Casa**, SHALL desenhar o fundo estelar e os corpos celestes nos mapas de **Sistema Planetário**, SHALL mostrar estado vazio quando o mundo não tiver mapas e SHALL proteger mapas com alterações pendentes ao trocar de categoria ou de mundo (RF019-TL001, RF019-TL008, RF019-TL012, RF019-FL001, RF019-FL010, RF019-RN013, RF019-CA016, RF019-CA028, RF025-TL008, RF025-RN011, RF025-CA008).
 
 #### Scenario: Aba Mapas no livro
 - **GIVEN** o mundo da aba tem dois mapas
 - **WHEN** o escritor abre **Worldbuilding** no livro e a aba **Mapas**
-- **THEN** vê o seletor com os dois mapas e o desenho do mapa escolhido, sem ações de edição (RF019-TL008, RF019-RN013, RF019-CA016)
+- **THEN** vê os dois mapas em cards e o botão **Novo mapa** (RF019-TL008, RF019-TL001, RF019-CA016)
 
-#### Scenario: Pan e zoom sem edição
-- **GIVEN** a aba **Mapas** do livro está aberta
-- **WHEN** o escritor arrasta o fundo ou usa a roda do mouse
-- **THEN** a visualização navega, mas nenhuma posição, forma, porta ou ligação é alterada (RF019-FL010, RF019-RN013)
+#### Scenario: Criar mapa pelo livro
+- **GIVEN** a aba **Mapas** do livro está aberta em um mundo salvo
+- **WHEN** o escritor clica em **Novo mapa**, preenche os metadados e salva
+- **THEN** o mapa é criado no mundo da aba, o editor abre e o card aparece na lista (RF019-FL001, RF019-TL001)
 
 #### Scenario: Cômodos e portas no livro
 - **GIVEN** o mapa de **Prédio/Casa** tem cômodos e portas
-- **WHEN** ele é escolhido na aba **Mapas** do livro
-- **THEN** os retângulos com nome e as portas são desenhados, sem toolbar (RF019-TL012, RF019-RN013, RF019-CA028)
+- **WHEN** ele é aberto na aba **Mapas** do livro
+- **THEN** o editor desenha os retângulos com nome, as portas e o fundo de grade (RF019-TL012, RF019-RN018, RF019-CA028)
 
 #### Scenario: Sistema Planetário no livro
 - **GIVEN** o mundo tem um mapa de **Sistema Planetário** com corpos celestes
-- **WHEN** ele é escolhido na aba **Mapas** do livro
-- **THEN** o fundo estelar, as órbitas e os desenhos dos corpos aparecem, sem toolbar (RF025-TL008, RF025-RN011, RF025-CA008)
+- **WHEN** ele é aberto na aba **Mapas** do livro
+- **THEN** o fundo estelar, as órbitas e os desenhos dos corpos aparecem no editor (RF025-TL008, RF025-RN011, RF025-CA008)
 
 #### Scenario: Mundo sem mapas
 - **GIVEN** o mundo da aba não tem mapas
 - **WHEN** o escritor abre a aba **Mapas**
-- **THEN** a aba informa que ainda não existem mapas (RF019-TL008, RF019-RN015, RF019-CA021)
+- **THEN** a aba informa que ainda não existem mapas e mantém **Novo mapa** disponível (RF019-TL008, RF019-RN015, RF019-CA021)
+
+### Requirement: Facções no Worldbuilding do livro
+A seção **Worldbuilding** do livro SHALL exibir a aba **Facções** depois de **Sistemas**, com a listagem paginada das facções do mundo da aba, **Nova Facção** e **Editar** usando o mesmo domínio do mundo isolado, SHALL gravar as inclusões e alterações no mundo da aba e SHALL mostrar estado vazio quando não houver facções (RF009-CA001, RF009-CA002, RF017-CA008, RF017-CA009).
+
+#### Scenario: Aba Facções no livro
+- **GIVEN** o mundo da aba tem uma facção cadastrada
+- **WHEN** o escritor abre **Worldbuilding** no livro e a aba **Facções**
+- **THEN** vê a facção na tabela, com **Nova Facção** e **Editar** (RF009-CA001, RF017-CA008)
+
+#### Scenario: Criar facção pelo livro
+- **GIVEN** a aba **Facções** está aberta na aba do mundo
+- **WHEN** o escritor clica em **Nova Facção**, informa o Nome e salva
+- **THEN** a facção é gravada no mundo da aba, a tabela recarrega e ela aparece também no mundo isolado (RF009-FL001, RF017-CA009)
 

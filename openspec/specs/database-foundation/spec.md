@@ -639,3 +639,21 @@ O sistema SHALL aplicar a migração **v30**, que recria `mapa` para aceitar os 
 - **WHEN** o banco tenta gravar `negro` ou `branco`
 - **THEN** o `CHECK` recusa o valor e os cinco fundos comuns continuam válidos (RF025-RN004, RF025-RN012)
 
+### Requirement: Migração v31 do gênero Ficção Histórica
+O sistema SHALL aplicar a migração aditiva **v31**, que recria `livro` para aceitar o gênero **Ficção Histórica** e `livro_subgenero` para aceitar **Aventura** e **Fantasia**, copia ids, todos os textos, `tipo_narrativa`, datas e subgêneros, recria o índice de subgêneros e preserva elenco, capítulos, humor e vínculos com mundos (RF011-RN003, RF011-RN004).
+
+#### Scenario: Banco da v30 migra para a v31
+- **GIVEN** um banco na v30 com um livro de **Fantasia**, tipo de narrativa **Conto** e um subgênero gravado
+- **WHEN** o banco é reaberto
+- **THEN** a versão passa a ser 31 e o livro, o tipo de narrativa e o subgênero continuam intactos (RF011-RN003, RF011-RN004)
+
+#### Scenario: Gênero e subgêneros novos aceitos
+- **GIVEN** o esquema está na v31
+- **WHEN** o banco grava um livro de **Ficção Histórica** com os onze subgêneros do requisito
+- **THEN** o `CHECK` aceita o gênero e todos os subgêneros (RF011-RN003, RF011-RN004)
+
+#### Scenario: Valores fora das listas continuam recusados
+- **GIVEN** o esquema está na v31
+- **WHEN** o banco tenta gravar um gênero ou subgênero fora das listas fechadas
+- **THEN** o `CHECK` recusa a gravação (RF011-RN003, RF011-RN004)
+

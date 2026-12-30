@@ -816,8 +816,9 @@ ao menu do livro e o breadcrumb passa a indicar o livro e a seção atual.
 - **RF011-TL004** - Dados do Livro: página com o componente **Tab Panel**. Nesta
   entrega o painel tem **uma única aba**, **Dados Gerais**, e a estrutura já
   aceita novas abas em requisitos posteriores. A aba contém: **Título do livro**
-  (texto, único obrigatório); **Gênero Principal** (lista fechada: Ficção
-  Científica, Terror, Fantasia, Aventura, Suspense e Thriller); **Subgêneros**
+  (texto, único obrigatório); **Gênero Principal** (lista fechada, em ordem
+  alfabética: Aventura, Fantasia, Ficção Científica, Ficção Histórica, Suspense,
+  Terror e Thriller); **Subgêneros**
   (seleção múltipla, filtrada pelo Gênero Principal); **Tipo de Narrativa**
   (lista fechada e opcional: Romance, Novela, Conto, Fábula e Mito); **Faixa de
   Público** (lista fechada: Infantil, Young Adult, Adulto, Geral); **Idioma**
@@ -877,9 +878,10 @@ ao menu do livro e o breadcrumb passa a indicar o livro e a seção atual.
 - **RF011-RN002** - Título obrigatório e único: o **Título do livro** é o único
   campo obrigatório, é gravado sem espaços nas extremidades e não pode repetir
   outro título, sem diferenciar maiúsculas de minúsculas.
-- **RF011-RN003** - Gênero Principal é lista fechada de seis valores: **Ficção
-  Científica**, **Terror**, **Fantasia**, **Aventura**, **Suspense** e
-  **Thriller**. O campo é opcional na criação.
+- **RF011-RN003** - Gênero Principal é lista fechada de sete valores, exibida
+  em ordem alfabética no listbox: **Aventura**, **Fantasia**, **Ficção
+  Científica**, **Ficção Histórica**, **Suspense**, **Terror** e **Thriller**.
+  O campo é opcional na criação.
 - **RF011-RN004** - Subgêneros são lista fechada por gênero e seleção múltipla:
   - **Ficção Científica:** Hard SciFi, Distopia, Cyberpunk, Space Opera, Militar,
     Fantasia Científica, Político, Épico, Psicológico, Cósmico, Adulto e
@@ -892,7 +894,9 @@ ao menu do livro e o breadcrumb passa a indicar o livro e a seção atual.
     Noir, Comédia e Adulto;
   - **Aventura:** Épico, Sobrenatural, Político, Folk, Comédia e Histórico;
   - **Suspense:** Político, Noir, Psicológico, Sobrenatural, Cósmico e Adulto;
-  - **Thriller:** Político, Noir, Psicológico, Slasher, Gore, Cósmico e Adulto.
+  - **Thriller:** Político, Noir, Psicológico, Slasher, Gore, Cósmico e Adulto;
+  - **Ficção Histórica:** Adulto, Gótico, Aventura, Fantasia, Gore, Sobrenatural,
+    Noir, Comédia, Político, Militar e Distopia.
   Sem gênero principal escolhido, não há subgêneros disponíveis. A gravação
   recusa subgênero fora da lista do gênero escolhido. A seleção é mantida por
   gênero no formulário: trocar o gênero não apaga os subgêneros já marcados dos
@@ -964,13 +968,14 @@ ao menu do livro e o breadcrumb passa a indicar o livro e a seção atual.
   Livros**.
 - **RF011-CA006** - Reabrir livro: clicar no card do livro abre o **Painel do
   Livro** com os dados gravados.
-- **RF011-CA007** - Gênero Principal: o controle oferece exatamente **Ficção
-  Científica**, **Terror**, **Fantasia**, **Aventura**, **Suspense** e
-  **Thriller**.
+- **RF011-CA007** - Gênero Principal: o controle oferece exatamente **Aventura**,
+  **Fantasia**, **Ficção Científica**, **Ficção Histórica**, **Suspense**,
+  **Terror** e **Thriller**, em ordem alfabética.
 - **RF011-CA008** - Subgêneros: a seleção múltipla é filtrada pelo gênero
   escolhido e apresenta exatamente as listas definidas no requisito, incluindo
-  os dezenove subgêneros de **Fantasia**, os dez de **Terror** e as listas
-  próprias de **Aventura**, **Suspense** e **Thriller**.
+  os dezenove subgêneros de **Fantasia**, os dez de **Terror**, as listas
+  próprias de **Aventura**, **Suspense** e **Thriller** e os onze subgêneros de
+  **Ficção Histórica**.
 - **RF011-CA009** - Troca de gênero: ao mudar o gênero principal, os subgêneros
   de outros gêneros não são gravados; ao voltar ao gênero original sem salvar,
   os subgêneros salvos reaparecem selecionados.
@@ -2015,11 +2020,19 @@ navegação pelos mundos vivem na seção **Worldbuilding** do livro.
   continua retraído com o estado vazio. A lista completa fica na aba **Livros**
   (RF017-TL010).
 - **RF017-TL009** - Cenário Worldbuilding do capítulo: o campo **Cenário
-  Worldbuilding** do painel do capítulo lista as **Localidades** de todos os
-  mundos associados ao livro, agrupadas por mundo, e permite adicionar **um ou
-  mais** cenários, com a lista dos selecionados e o botão **Remover** em cada
-  um. Sem mundo associado, o campo permanece desabilitado com o aviso
-  **Nenhum mundo associado a este livro**.
+  Worldbuilding** do painel do capítulo oferece o botão **Adicionar cenários**,
+  que abre uma modal responsiva de seleção múltipla com busca por nome, caminho,
+  tipo ou mundo, listando as **Localidades** de todos os mundos associados ao
+  livro agrupadas por mundo, com a lista dos selecionados e o botão **Remover**
+  em cada um. As localidades já adicionadas ao capítulo continuam visíveis na
+  modal, com o selo **Já adicionado** e a caixa de seleção desabilitada; as
+  demais podem ser marcadas e entram na ordem em que foram marcadas. Dentro de
+  cada mundo, as opções seguem a hierarquia (pai antes dos filhos, cada filho
+  logo após o pai), ordenadas entre irmãos pela grandeza do tipo (**Mundo**,
+  **Região**, **Cidade**, **Bairro**, **Prédio/Casa**, cômodos e demais) e
+  depois pelo nome em ordem alfabética, sem diferenciar caixa ou acentos. Sem
+  mundo associado, o botão fica desabilitado e o campo mostra o aviso **Nenhum
+  mundo associado a este livro**.
 - **RF017-TL010** - Aba Livros do mundo: a tela de detalhe do mundo ganha a aba
   **Livros**, depois das entradas e de **Facções**, com o contador de livros e a
   lista dos livros que usam aquele mundo; o **Título** é clicável e abre a
@@ -3309,6 +3322,66 @@ deste mapa.
   nomes escuros; salvar, reabrir e abrir o livro/PDF preservam o fundo. Mapas
   de Sistema Planetário anteriores abrem em **Negro**, e as outras escalas
   continuam com os cinco fundos.
+
+## RF026 — Exportação do livro
+
+A seção **Exportar** do livro deixa de ser uma tela informativa e passa a gerar
+arquivos do livro em **HTML**, **Markdown (.md)**, **DOCX** e **PDF**.
+
+#### Telas
+
+- **RF026-TL001** - Seção Exportar: oferece a escolha do conteúdo
+  (**Planejamento** ou **Livro**) e do formato (**HTML**, **Markdown**, **Word
+  (DOCX)** ou **PDF**), com o botão **Exportar**. Livro não salvo mantém a
+  exportação desabilitada com aviso.
+
+#### Fluxos
+
+- **RF026-FL001** - Exportar: o escritor escolhe conteúdo e formato, clica em
+  **Exportar**, escolhe o destino no diálogo nativo e recebe a confirmação com
+  o caminho do arquivo. Cancelar o diálogo não grava nada. Cada clique abre o
+  diálogo uma única vez.
+- **RF026-FL002** - Exportar Planejamento: gera o documento com os **Dados do
+  Livro** (Dados Gerais e abas narrativas) e um bloco por capítulo, em ordem
+  numérica, com **Dados do Capítulo**, **Dados Complementares** e **Personagens
+  do Capítulo**. O texto da aba **Escrita** não entra.
+- **RF026-FL003** - Exportar Livro: gera o manuscrito com o título do livro e
+  os capítulos que possuem texto escrito, em ordem numérica, com a formatação
+  básica da escrita (parágrafos, títulos, negrito, itálico, sublinhado, listas,
+  citações e quebras). Capítulos sem texto são omitidos.
+
+#### Regras de Negócio
+
+- **RF026-RN001** - Modelo único: o back-end monta um documento intermediário
+  com seções e blocos; HTML, Markdown, DOCX e o PDF consomem o mesmo modelo.
+- **RF026-RN002** - Planejamento sem escrita: o campo `capitulo.texto` nunca é
+  incluído no conteúdo **Planejamento**.
+- **RF026-RN003** - Livro sem planejamento: o conteúdo **Livro** contém apenas o
+  título e os capítulos escritos; dados de planejamento (meta, resumo, motivos,
+  complementares, personagens do capítulo e cenários) não entram.
+- **RF026-RN004** - Campos vazios são omitidos; o livro sem nenhum capítulo
+  escrito recusa a exportação com mensagem útil.
+- **RF026-RN005** - Nome sugerido: `Título - Planejamento.ext` para Planejamento
+  e `Título.ext` para Livro, com caracteres inválidos substituídos e extensão
+  conforme o formato.
+- **RF026-RN006** - DOCX: arquivo Office Open XML real, empacotado em ZIP, com
+  estilos de título, listas, tabelas e formatação inline.
+- **RF026-RN007** - PDF: usa a janela oculta e o `PrintToPdf` do WebView2 no
+  Windows; nas demais plataformas informa indisponibilidade sem quebrar os
+  outros formatos.
+- **RF026-RN008** - Sem migração: a exportação apenas lê os dados existentes.
+
+#### Critérios de Aceite
+
+- **RF026-CA001** - Planejamento em HTML/MD/DOCX/PDF contém os dados do livro e
+  os dados de planejamento dos capítulos, sem o texto escrito.
+- **RF026-CA002** - Livro em HTML/MD/DOCX/PDF contém título e escrita dos
+  capítulos com texto, na ordem numérica, sem dados de planejamento e sem
+  capítulos vazios.
+- **RF026-CA003** - A tela permite escolher as duas opções de conteúdo e os
+  quatro formatos; o aviso de sucesso mostra o caminho gerado.
+- **RF026-CA004** - Formato inválido ou livro sem escrita são recusados no
+  domínio sem gravar arquivo.
 
 ## Arquitetura
 
